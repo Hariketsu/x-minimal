@@ -1,8 +1,5 @@
 <p>
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="brand/logo-on-ink.svg">
-    <img src="brand/logo-on-paper.svg" alt="X–Minimal" width="300">
-  </picture>
+  <img src="brand/logo.svg" alt="X–Minimal" width="300">
 </p>
 
 X–Minimal is a Chrome extension that restyles x.com (formerly Twitter) in place: one column, one gutter, words instead of icons, and hairlines instead of boxes.

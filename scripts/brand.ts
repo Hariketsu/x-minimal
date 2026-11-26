@@ -37,6 +37,12 @@ out('mark-paper.svg', mark(PAPER, true));
 out('mark-paper-small.svg', mark(PAPER, false));
 out('logo-on-paper.svg', logo(INK, '#0b0b0b'));
 out('logo-on-ink.svg', logo(INK, '#f1f1ee'));
+// The README's logo: mark and wordmark on their own black card, so it reads the same on GitHub's light and dark
+// themes, whatever the viewer's system is set to (a <picture> switch follows the system, not GitHub's theme).
+out(
+  'logo.svg',
+  `<svg xmlns="http://www.w3.org/2000/svg" width="564" height="152" viewBox="0 0 564 152"><rect x=".5" y=".5" width="563" height="151" rx="16" fill="#0b0b0b" stroke="rgba(255,255,255,.14)"/><g transform="translate(40 16)">${logo(INK, '#f1f1ee').replace(/^<svg[^>]*>|<\/svg>$/g, '')}</g></svg>`,
+);
 
 const b = await chromium.launch();
 const page = await b.newPage({ deviceScaleFactor: 1 });
