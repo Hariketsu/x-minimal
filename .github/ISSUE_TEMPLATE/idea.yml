@@ -1,0 +1,15 @@
+name: Idea or setting request
+description: Something X–Minimal could do, or a setting you'd like in tune.
+labels: [idea]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you like?
+    validations:
+      required: true
+  - type: textarea
+    id: where
+    attributes:
+      label: Where would it help?
+      description: The page and the moment, so it can be tried the same way.

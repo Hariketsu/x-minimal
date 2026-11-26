@@ -1,0 +1,17 @@
+node_modules
+.output
+.output-e2e
+.wxt
+tests/screenshots
+tests/audit
+captures
+.auth
+*.zip
+.DS_Store
+tests/store
+# a maintainer's scratch browser (commands from a file); not part of the project
+tests/drive.ts
+
+# the Chrome Web Store listing and its images: for the maintainer's dashboard, not the repo
+docs/store-listing.md
+docs/store/

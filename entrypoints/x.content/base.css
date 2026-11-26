@@ -1,0 +1,986 @@
+/* x–minimal's base sheet.
+ *
+ * X's web app (2026) is Tailwind on semantic tokens: --x-bg-primary,
+ * --x-fg-primary, --x-border-normal, --x-font-sans … So x–minimal re-points the
+ * tokens first, and only then shapes a handful of components. Everything is
+ * gated on html[data-rx], which the content script sets and removes.
+ *
+ * Hooks used, all of them X's own semantic ones: data-theme, data-engagement-
+ * action, data-post-avatar, data-navigation-stop, data-pinned-timeline,
+ * data-who-to-follow, data-ad-disclosure, aria-pressed, role=tab/tablist,
+ * .x-avatar, .x-middot-group, .x-engagement-pill. data-rx-* are ours.
+ */
+
+/* ── 1. Palette ─────────────────────────────────────────────────────────────
+ * Ours, so always defined; inert until the token map below points X at it.
+ * :not(#rx) lifts specificity over X's :root[data-accent=…] [data-theme]. */
+
+html:not(#rx)[data-theme='light'],
+html:not(#rx) [data-theme='light'],
+html:not(#rx) .light-theme {
+  /* Light: a pure white ground. What keeps it from looking like two
+   * palettes is that every gray on it (hairlines, wells, secondary text)
+   * comes from one slightly warm family, with X's cool blue-grays pointed
+   * at it in classic.css. Nothing changes color under the pointer. */
+  --rx-bg: #ffffff;
+  --rx-surface: #ffffff;
+  --rx-surface-2: #f2f2ef;
+  --rx-ink: #151514;
+  --rx-ink-2: #62615c;
+  --rx-ink-3: #8a8983;
+  --rx-line: #e9e8e4;
+  --rx-line-2: #d9d8d3;
+  --rx-hover: rgba(21, 21, 20, 0.045);
+  --rx-hover-faint: transparent;
+  --rx-accent: #f2541b;
+  /* A highlighter, for search matches. */
+  --rx-mark: #ffe94a;
+  --rx-select: #ffe94a;
+  --rx-mark-ink: var(--rx-ink);
+  --rx-shadow: 0 18px 50px rgba(17, 17, 17, 0.12), 0 2px 8px rgba(17, 17, 17, 0.05);
+  color-scheme: light;
+}
+
+html:not(#rx)[data-theme='dark'],
+html:not(#rx) [data-theme='dark'],
+html:not(#rx) .dark-theme {
+  --rx-bg: #0d0d0d;
+  --rx-surface: #151515;
+  --rx-surface-2: #1c1c1c;
+  --rx-ink: #ecebe8;
+  --rx-ink-2: #9a9a96;
+  --rx-ink-3: #74746f;
+  --rx-line: #222222;
+  --rx-line-2: #333333;
+  --rx-hover: rgba(255, 255, 255, 0.04);
+  --rx-hover-faint: rgba(255, 255, 255, 0.022);
+  --rx-accent: #ff6b3d;
+  --rx-mark: transparent;
+  --rx-select: rgba(242, 217, 92, 0.34);
+  --rx-mark-ink: #f2d95c;
+  --rx-shadow: 0 18px 50px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.04);
+  color-scheme: dark;
+}
+
+/* ── 2. X's tokens, re-pointed ─────────────────────────────────────────────── */
+
+html[data-rx]:not(#rx),
+html[data-rx]:not(#rx) [data-theme],
+html[data-rx]:not(#rx) .light-theme,
+html[data-rx]:not(#rx) .dark-theme {
+  /* @rx-map: this block's declarations are also given to the chat app,
+   * which lives in its own shadow root (see chatSheet in index.ts). */
+  --rx-map-start: 1;
+  --x-font-sans: var(--rx-sans);
+  --x-timeline-max-width: 640px;
+
+  --x-bg-primary: var(--rx-bg);
+  --x-bg-secondary: var(--rx-surface);
+  --x-bg-tertiary: var(--rx-surface-2);
+  --x-bg-modal: var(--rx-surface);
+  --x-bg-sheets: var(--rx-surface);
+  --x-bg-inputs: var(--rx-hover);
+  --x-bg-subscribe: var(--rx-surface-2);
+
+  --x-fg-primary: var(--rx-ink);
+  --x-fg-secondary: var(--rx-ink-2);
+  --x-fg-tertiary: var(--rx-ink-3);
+  --x-fg-inverted: var(--rx-bg);
+  --x-fg-brand: var(--rx-ink);
+  --x-fg-on-brand: var(--rx-bg);
+  --x-fg-subscribe: var(--rx-ink);
+  --x-brand-subtle: var(--rx-hover);
+  --x-brand-wash: color-mix(in srgb, var(--rx-ink) 30%, transparent);
+
+  --x-border-normal: var(--rx-line);
+  --x-border-divider: var(--rx-line);
+  --x-border-hover: var(--rx-line-2);
+  --x-border-active: var(--rx-ink-3);
+  --x-border-media: var(--rx-line);
+
+  --x-btn-primary: var(--rx-ink);
+  --x-btn-primary-hover: color-mix(in srgb, var(--rx-ink) 86%, var(--rx-bg));
+  --x-btn-primary-pressed: color-mix(in srgb, var(--rx-ink) 74%, var(--rx-bg));
+  --x-btn-brand: var(--rx-ink);
+  --x-btn-brand-hover: color-mix(in srgb, var(--rx-ink) 86%, var(--rx-bg));
+  --x-btn-brand-pressed: color-mix(in srgb, var(--rx-ink) 74%, var(--rx-bg));
+  --x-btn-secondary: var(--rx-surface-2);
+  --x-btn-tertiary: var(--rx-hover);
+  --x-btn-ghost-hover: var(--rx-hover);
+  --x-btn-inverted: var(--rx-bg);
+
+  --x-hover-subtle: var(--rx-hover);
+  --x-hover-faint: var(--rx-hover-faint);
+  --x-ring: var(--rx-ink-2);
+  --x-tooltip-bg: var(--rx-ink);
+  --x-tooltip-fg: var(--rx-bg);
+  --x-shadow-popup: var(--rx-shadow);
+  --x-segmented-control-thumb: var(--rx-surface);
+
+  /* Color leaves the chrome: repost green and link blue become ink, the like
+   * becomes the one accent. Media keeps every color it has. */
+  --x-blue-500: var(--rx-ink-2);
+  --x-green-500: var(--rx-ink);
+  --x-magenta-500: var(--rx-accent);
+  --rx-map-end: 1;
+  /* @rx-map-end */
+}
+
+/* ── 3. Type ───────────────────────────────────────────────────────────────── */
+
+/* The palette and these faces are defined even with x–minimal off, so the ⌘K
+ * palette can still draw itself; nothing on X's side reads --rx-* by then. */
+/* The faces are the reader's own: the system's sans and the system's mono.
+ * Nothing is bundled or fetched. */
+html {
+  --rx-sans: system-ui, sans-serif;
+  /* No face is named: whatever this machine calls its mono. */
+  --rx-mono: ui-monospace, monospace;
+  --rx-read: var(--rx-sans);
+  --rx-read-size: 14px;
+  --rx-read-lh: 21px;
+  --rx-read-track: -0.004em;
+  --rx-row-py: 22px;
+  --rx-row-px: 22px;
+  /* The one gutter: where avatars, tabs and page titles start, measured from
+   * the column's edge. Text beside an avatar starts 44px further in. */
+  --rx-gutter: 16px;
+  /* The details layer (handles, times, counts, tabs, actions). Sans by
+   * default, one face like a printed page; mono is a tune option. */
+  --rx-sys: var(--rx-sans);
+  --rx-meta: 13px;
+  --rx-rail: 13.5px;
+  /* One motion curve and one material, used everywhere. */
+  --rx-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  /* One motion: every hover and color change is fast, every arrival or
+   * departure is slow, all on the same curve. */
+  --rx-fast: 120ms;
+  --rx-slow: 240ms;
+  --rx-glass: color-mix(in srgb, var(--rx-bg) 74%, transparent);
+  --rx-glass-filter: blur(20px) saturate(1.4);
+  --rx-glass-edge: inset 0 0 0 1px color-mix(in srgb, var(--rx-ink) 9%, transparent), inset 0 1px 0 color-mix(in srgb, var(--rx-ink) 6%, transparent);
+}
+html[data-rx-system='mono'] {
+  --rx-sys: var(--rx-mono);
+  --rx-meta: 11.5px;
+  --rx-rail: 12px;
+}
+html[data-rx] {
+  scrollbar-width: thin;
+  scrollbar-color: var(--rx-line-2) transparent;
+}
+/* X's own font for posts (the page still loads it). */
+html[data-rx][data-rx-face='x'] {
+  --rx-read: TwitterChirp, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --rx-read-track: 0;
+}
+html[data-rx][data-rx-face='mono'] {
+  --rx-read: var(--rx-mono);
+  --rx-read-size: 13.5px;
+  --rx-read-lh: 22px;
+  --rx-read-track: -0.01em;
+}
+html[data-rx][data-rx-density='compact'] {
+  --rx-row-py: 13px;
+  --rx-row-px: 18px;
+}
+
+html[data-rx]:not(#rx) {
+  background: var(--rx-bg) !important;
+}
+html[data-rx] body {
+  font-family: var(--rx-sans);
+  background: var(--rx-bg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  font-synthesis-weight: none;
+}
+/* The split marker (see the note at @rx-gate below): everything after this
+ * rule belongs to the switchable, rewritten part of the sheet. */
+rx-gate {
+  top: 0;
+}
+/* On the root only: selection colors inherit, and a rule on every element
+ * was tried against every element. */
+html[data-rx]::selection {
+  /* Selected text is highlighted text: the same yellow as search matches. */
+  background: var(--rx-select, color-mix(in srgb, var(--rx-accent) 26%, transparent));
+}
+
+/* The system face (--rx-sys: your system's sans, or its mono when that font is chosen): handles,
+ * times, counts, tabs, actions. */
+html[data-rx] :is(
+    article .x-middot-group .text-secondary,
+    article .x-middot-group a[href*='/status/'],
+    [data-rx-focal] a[href^='/'] > span.text-secondary,
+    [data-rx-focal] .text-secondary:has(a[href*='/status/']),
+    main .sticky .text-subtext2,
+    main div:has(> span > h1.text-headline1) > span .text-secondary,
+    main div:has(> div > svg[data-icon='icon-calendar']),
+    main a:is([href$='/following'], [href$='/followers'], [href$='/verified_followers'])
+  ) {
+  font-family: var(--rx-sys) !important;
+  font-size: var(--rx-meta) !important;
+  line-height: 16px;
+  letter-spacing: 0 !important;
+}
+html[data-rx] main a:is([href$='/following'], [href$='/followers'], [href$='/verified_followers']) > span,
+html[data-rx] main a:is([href$='/following'], [href$='/followers'], [href$='/verified_followers']) > span > span {
+  font-size: inherit !important;
+  font-weight: 400 !important;
+}
+html[data-rx] main a:is([href$='/following'], [href$='/followers'], [href$='/verified_followers']) .text-primary {
+  font-weight: 500 !important;
+}
+
+/* @rx-gate: everything above is always on (tokens, faces) so the ⌘K
+ * palette can draw itself with x–minimal off; everything below is one sheet
+ * switched on and off as a whole, so no rule needs an html[data-rx] gate
+ * (that gate made every matching rule walk to the top of the page). */
+/* (The marker the script looks for is the `rx-gate { }` rule further up: a
+ * production build strips comments.) */
+
+/* ── 4. Layout: one column, nothing either side ────────────────────────────── */
+
+@media (min-width: 1000px) {
+  html:not([data-rx-route='chat']) [data-rx-navcol] {
+    display: none !important;
+  }
+}
+
+/* ── 5. Noise, removed ─────────────────────────────────────────────────────── */
+
+/* Grok on posts is a tune option (shown by default); the rail links, the
+ * composer's Grok and the floating launcher always go. */
+html[data-rx-grok='hide'] button[aria-label*='Grok' i] {
+  display: none !important;
+}
+:is(
+    a[aria-label*='Grok' i],
+    a[href='/i/grok'],
+    a[href^='https://grok.com'],
+    [data-grok-composer],
+    [data-subscription-welcome],
+    [data-claim-plan-card],
+    [data-spaces-dock],
+    [data-engagement-action='generic'],
+    [aria-label='Send money'],
+    body > button.shadow-popup,
+    [data-rx-hide]
+  ) {
+  display: none !important;
+}
+html[data-rx-badges='hide'] [aria-label^='Verified'] {
+  display: none !important;
+}
+[data-rx-aside] {
+  display: none !important;
+}
+html[data-rx-reveal] [data-rx-aside] {
+  display: block !important;
+  opacity: 0.5;
+}
+
+/* ── 6. Posts ──────────────────────────────────────────────────────────────── */
+
+[data-navigation-stop] {
+  padding: var(--rx-row-py) var(--rx-row-px) !important;
+}
+
+/* ── 7. Actions are words ──────────────────────────────────────────────────── */
+
+/* ── 8. A post's own page reads like a document ────────────────────────────── */
+
+[data-rx-focal-row] {
+  padding-top: calc(var(--rx-row-py) + 10px) !important;
+  padding-bottom: calc(var(--rx-row-py) + 4px) !important;
+}
+
+/* ── 9. Profiles: a name set large, facts in mono ──────────────────────────── */
+
+/* Banners stay: they are the one place a profile gets to be itself. Slim
+ * crops X's 3:1 to 4:1 around the same center. */
+html[data-rx-banner='slim'] main a[aria-label='Opens header photo'] > div {
+  aspect-ratio: 4 / 1 !important;
+}
+html[data-rx-banner='off'] main a[aria-label='Opens header photo'] {
+  pointer-events: none;
+}
+html[data-rx-banner='off'] main a[aria-label='Opens header photo'] > div {
+  aspect-ratio: 7 / 1 !important;
+  background: transparent !important;
+}
+html[data-rx-banner='off'] main a[aria-label='Opens header photo'] img {
+  visibility: hidden;
+}
+/* Signed in, the profile's actions sit beside the avatar: "…", message,
+ * Follow. Icon buttons become 32px squares, Follow the one filled rectangle. */
+
+html:not(#rx) [data-rx-meta] {
+  font-family: var(--rx-sys) !important;
+  font-size: var(--rx-meta) !important;
+  color: var(--rx-ink-3) !important;
+  /* line-height stays X's: marking a line must never change a row's height. */
+}
+html:not(#rx) [data-rx-meta] * {
+  font-size: inherit !important;
+}
+html:not(#rx) [data-rx-meta] :is(a, span, button, div) {
+  color: inherit !important;
+  font-family: inherit !important;
+  font-weight: 400 !important;
+}
+html:not(#rx) [data-rx-meta] a,
+html:not(#rx) [data-rx-meta] [role='button'],
+html:not(#rx) button[data-rx-meta] {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: var(--rx-line-2);
+}
+html:not(#rx) [data-rx-meta] svg {
+  display: none !important;
+}
+html:not(#rx) [data-rx-meta] {
+  margin-inline-start: 0 !important;
+  padding-inline-start: 0 !important;
+  column-gap: 8px;
+}
+
+/* ── 10. Notifications, lighter ────────────────────────────────────────────── */
+
+/* ── 11. You were here ─────────────────────────────────────────────────────── */
+
+li[data-rx-mark]::before {
+  content: attr(data-rx-mark);
+  display: block;
+  padding: 16px var(--rx-row-px) 16px calc(var(--rx-row-px) + 16px);
+  font: 400 var(--rx-meta) / 16px var(--rx-sys);
+  color: var(--rx-ink);
+  background:
+    radial-gradient(circle, var(--rx-accent) 3px, transparent 3.6px) var(--rx-row-px) 50% / 8px 8px no-repeat,
+    linear-gradient(var(--rx-ink), var(--rx-ink)) right var(--rx-row-px) top 50% / calc(100% - var(--rx-row-px) * 2 - 196px) 1px no-repeat;
+  border-bottom: 1px solid var(--rx-line);
+}
+
+/* ── 12. Arrows (media carousels, tab scrollers) ───────────────────────────── */
+
+:is(button, [role='button'], a):is([aria-label='Previous'], [aria-label='Next'], [aria-label^='Previous slide'], [aria-label^='Next slide']) {
+  width: 32px !important;
+  height: 32px !important;
+  min-width: 32px !important;
+  min-height: 32px !important;
+  border-radius: 4px !important;
+  border: 0 !important;
+  background-color: var(--rx-glass) !important;
+  backdrop-filter: var(--rx-glass-filter);
+  -webkit-backdrop-filter: var(--rx-glass-filter);
+  box-shadow: var(--rx-glass-edge) !important;
+  border-radius: 999px !important;
+  color: var(--rx-ink) !important;
+  transition: background-color var(--rx-fast) var(--rx-ease), opacity var(--rx-fast) var(--rx-ease);
+}
+:is(button, [role='button'], a):is([aria-label='Previous'], [aria-label='Next'], [aria-label^='Previous slide'], [aria-label^='Next slide']):hover {
+  background-color: color-mix(in srgb, var(--rx-bg) 88%, transparent) !important;
+}
+:is(button, [role='button'], a):is([aria-label='Previous'], [aria-label='Next'], [aria-label^='Previous slide'], [aria-label^='Next slide']) > div,
+:is(button, [role='button'], a):is([aria-label='Previous'], [aria-label='Next'], [aria-label^='Previous slide'], [aria-label^='Next slide']) > div > div,
+:is(button, [role='button'], a):is([aria-label='Previous'], [aria-label='Next'], [aria-label^='Previous slide'], [aria-label^='Next slide']) > div > span {
+  background-color: transparent !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+}
+:is(button, [role='button'], a):is([aria-label='Previous'], [aria-label='Next'], [aria-label^='Previous slide'], [aria-label^='Next slide']) svg {
+  width: 14px !important;
+  height: 14px !important;
+  color: var(--rx-ink) !important;
+  fill: currentColor;
+}
+
+/* ── 13. Hover cards ───────────────────────────────────────────────────────── */
+
+html:not(#rx) [data-testid='HoverCard'] {
+  border-radius: 6px !important;
+  overflow: hidden;
+}
+html:not(#rx) [data-testid='HoverCard'] > div {
+  border-radius: 6px !important;
+  border: 1px solid var(--rx-line-2) !important;
+  box-shadow: var(--rx-shadow) !important;
+}
+html:not(#rx) [data-testid='HoverCard'] [data-rx-name] {
+  font-family: var(--rx-sans) !important;
+  font-weight: 620 !important;
+  font-size: 18px !important;
+  line-height: 24px !important;
+  letter-spacing: -0.02em;
+}
+html:not(#rx) [data-testid='HoverCard'] [data-rx-handle],
+html:not(#rx) [data-testid='HoverCard'] a:is([href$='/following'], [href$='/followers'], [href$='/verified_followers']) span {
+  font-family: var(--rx-sys) !important;
+  font-size: var(--rx-meta) !important;
+  font-weight: 400 !important;
+}
+html:not(#rx) [data-testid='HoverCard'] a:is([href$='/following'], [href$='/followers'], [href$='/verified_followers']) > span:first-child span {
+  color: var(--rx-ink) !important;
+  font-weight: 500 !important;
+}
+html:not(#rx) [data-testid='HoverCard'] :is([data-testid$='-follow'], [data-testid$='-unfollow'], button[role='button']:not([aria-label])) {
+  border-radius: 4px !important;
+  min-height: 32px !important;
+}
+html:not(#rx) [data-testid='HoverCard'] :is([data-testid$='-follow'], [data-testid$='-unfollow']) span {
+  font-size: 13px !important;
+}
+html[data-rx-avatars='mono']:not(#rx) [data-testid='HoverCard'] img {
+  filter: grayscale(1) contrast(1.04);
+}
+
+/* ── 14. Tooltips: a small ink chip in mono ────────────────────────────────── */
+
+[role='tooltip'] {
+  background-color: var(--rx-ink) !important;
+  border-radius: 3px !important;
+  padding: 4px 7px !important;
+  box-shadow: var(--rx-shadow) !important;
+  border: 0 !important;
+}
+[role='tooltip'] [dir] {
+  background-color: transparent !important;
+  padding: 0 !important;
+  border-radius: 0 !important;
+  font-family: var(--rx-sys) !important;
+  font-size: calc(var(--rx-meta) - 1px) !important;
+  line-height: 15px !important;
+  font-weight: 400 !important;
+  letter-spacing: 0 !important;
+  color: var(--rx-bg) !important;
+}
+
+/* ── 15. Polish: chrome that steps back, motion, inset dividers, type ─────── */
+
+/* The page header slides away while you read down, returns on the way up. */
+[data-rx-header] {
+  transition: transform var(--rx-slow) var(--rx-ease), opacity var(--rx-slow) var(--rx-ease) !important;
+  will-change: transform;
+}
+html[data-rx-scroll='down']:not([data-rx-route='chat']) [data-rx-header] {
+  transform: translateY(-110%);
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Press: everything you can tap dips a little. */
+:is(.x-engagement-button, [data-slot='xds-button'], [role='group'] :is(button, a)[data-testid], [data-testid$='-follow'], [data-testid$='-unfollow'], [data-testid='tweetButtonInline'], [data-testid='tweetButton']) {
+  transition: transform var(--rx-fast) var(--rx-ease), color var(--rx-fast) var(--rx-ease), background-color var(--rx-fast) var(--rx-ease), opacity var(--rx-fast) var(--rx-ease);
+}
+:is(.x-engagement-button, [data-slot='xds-button'], [role='group'] :is(button, a)[data-testid], [data-testid$='-follow'], [data-testid$='-unfollow'], [data-testid='tweetButtonInline'], [data-testid='tweetButton']):active {
+  transform: scale(0.96);
+}
+
+/* The like / keep dot pops in. */
+@keyframes rx-pop {
+  0% { scale: 0; }
+  60% { scale: 1.35; }
+  100% { scale: 1; }
+}
+/* Only when you have just pressed it (the script marks the row for a moment):
+ * left on every liked or saved post, the dot popped again each time a post
+ * was drawn, so a page of likes twitched as it loaded. */
+[data-rx-popnow] :is([data-testid='unlike'], [data-testid='removeBookmark']) > div:first-child::before,
+[data-rx-popnow] :is([data-testid='unlike'], [data-testid='removeBookmark']) > div:first-child::after {
+  animation: rx-pop 0.34s var(--rx-ease);
+}
+
+/* Type finishing: no one-word last lines, balanced titles. */
+:is(article [dir='auto'].whitespace-pre-wrap, [data-testid='tweetText']) {
+  text-wrap: pretty;
+}
+:is(main h1, main h2, [data-testid='primaryColumn'] h2) {
+  text-wrap: balance;
+}
+
+/* Media arrives as X draws it: no fade or scale on load. Animating every
+ * image as it scrolled into view made the feed feel like it was settling. */
+@keyframes rx-fade {
+  from { opacity: 0; transform: scale(0.985); }
+}
+
+/* Menus and the hover card: the shared glass. */
+html:not(#rx) :is([role='menu'], [data-testid='HoverCard'] > div) {
+  background-color: var(--rx-glass) !important;
+  backdrop-filter: var(--rx-glass-filter) !important;
+  -webkit-backdrop-filter: var(--rx-glass-filter) !important;
+  box-shadow: var(--rx-glass-edge), var(--rx-shadow) !important;
+  border: 0 !important;
+  border-radius: 12px !important;
+}
+html:not(#rx) [data-testid='HoverCard'] {
+  border-radius: 12px !important;
+}
+[role='menu'] [role^='menuitem'] {
+  background-color: transparent !important;
+  transition: background-color var(--rx-fast) var(--rx-ease);
+}
+[role='menu'] [role^='menuitem']:hover {
+  background-color: var(--rx-hover) !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}
+
+/* ── 16. The "…" button and menus ──────────────────────────────────────────── */
+
+/* Menus: the glass, but nearly opaque, so whatever is behind never reads through. */
+[role='menu'] {
+  background-color: var(--rx-elev) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  padding-block: 6px !important;
+  min-width: 240px;
+}
+[role='menu'] [role^='menuitem'] {
+  min-height: 0 !important;
+  padding-block: 9px !important;
+  border-radius: 0 !important;
+}
+[role='menu'] [role^='menuitem'] [dir] {
+  font-family: var(--rx-sans) !important;
+  font-size: 14px !important;
+  line-height: 20px !important;
+  font-weight: 450 !important;
+  letter-spacing: -0.006em;
+}
+[role='menu'] [role^='menuitem'] svg {
+  width: 17px !important;
+  height: 17px !important;
+  color: var(--rx-ink-2) !important;
+}
+[role='menu'] [role^='menuitem']:hover svg {
+  color: var(--rx-ink) !important;
+}
+
+/* ── Popovers ("About this account" …): the shared glass ── */
+[data-rx-popover] {
+  background-color: var(--rx-elev) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  box-shadow: var(--rx-glass-edge), var(--rx-shadow) !important;
+  border: 0 !important;
+  border-radius: 12px !important;
+}
+[data-rx-popover] :is(span, div) {
+  font-family: var(--rx-sans) !important;
+  font-size: 13.5px !important;
+  line-height: 19px !important;
+  font-weight: 400 !important;
+  color: var(--rx-ink-2) !important;
+  text-transform: var(--rx-case, lowercase);
+}
+/* Its heading: a small gray label, like "who can reply?" on the audience picker. */
+[data-rx-popover] [data-rx-pop-title] {
+  font-family: var(--rx-sys) !important;
+  font-size: 12px !important;
+  font-weight: 400 !important;
+  letter-spacing: 0;
+  color: var(--rx-ink-3) !important;
+}
+[data-rx-popover] svg {
+  width: 15px !important;
+  height: 15px !important;
+  color: var(--rx-ink-3) !important;
+}
+
+/* ── Loading: three dots instead of X's blue spinner ── */
+@keyframes rx-dots {
+  0%, 100% { background: var(--rx-line-2); box-shadow: -11px 0 var(--rx-ink-2), 11px 0 var(--rx-line-2); }
+  33% { background: var(--rx-ink-2); box-shadow: -11px 0 var(--rx-line-2), 11px 0 var(--rx-line-2); }
+  66% { background: var(--rx-line-2); box-shadow: -11px 0 var(--rx-line-2), 11px 0 var(--rx-ink-2); }
+}
+[role='progressbar']:not([aria-valuenow]):has(svg circle) {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  min-height: 26px;
+}
+[role='progressbar']:not([aria-valuenow]):has(svg circle) > * {
+  display: none !important;
+}
+[role='progressbar']:not([aria-valuenow]):has(svg circle)::after {
+  content: '';
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  animation: rx-dots 1.05s infinite var(--rx-ease);
+}
+[role='menu'] [role^='menuitem'][aria-checked='true'] svg,
+[role='menu'] [role^='menuitem'] [aria-checked='true'] svg {
+  color: var(--rx-ink) !important;
+}
+
+/* ── Floating surfaces that hold text (menus, sub-menus, popovers, hover
+ * cards) are solid: stacked glass lets text bleed through. A raised tone, a
+ * hairline edge and a shadow say "floating" instead. ── */
+html:not(#rx) {
+  --rx-elev: color-mix(in srgb, var(--rx-ink) 5.5%, var(--rx-bg));
+}
+/* On paper a floating surface is lighter than the page, as a sheet laid on
+ * a desk is; mixing ink into it made cards a gray slab. */
+html:not(#rx)[data-theme='light'] {
+  --rx-elev: var(--rx-surface);
+}
+html:not(#rx) :is([role='menu'], [data-rx-popover], [data-testid='HoverCard'] > div) {
+  background-color: var(--rx-elev) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--rx-ink) 10%, transparent), var(--rx-shadow) !important;
+}
+[role='menu'] [role='separator'],
+[role='menu'] hr {
+  background-color: var(--rx-line) !important;
+  border-color: var(--rx-line) !important;
+}
+
+/* ── Links say what they are ──
+ * web links: hairline underline + a small ↗ (they leave X)
+ * @mentions: people, so medium weight and no underline until hover
+ * #hashtags: metadata, so gray */
+html:not(#rx) :is([data-testid='tweetText'], article [dir='auto'].whitespace-pre-wrap) a[href^='https://t.co'] {
+  /* The post's own ink with a hairline under it: a link is found by its
+   * line, not by being grayer than the words around it (gray links were
+   * hard to pick out, on paper most of all). */
+  color: var(--rx-ink) !important;
+  text-decoration: underline !important;
+  text-decoration-thickness: 1px !important;
+  text-underline-offset: 3px;
+  text-decoration-color: var(--rx-ink-3) !important;
+  transition: text-decoration-color var(--rx-fast) var(--rx-ease);
+}
+:is([data-testid='tweetText'], article [dir='auto'].whitespace-pre-wrap) a[href^='https://t.co']:hover {
+  text-decoration-color: var(--rx-ink) !important;
+}
+:is([data-testid='tweetText'], article [dir='auto'].whitespace-pre-wrap) a[href^='https://t.co']::after {
+  content: '↗';
+  display: inline-block;
+  margin-inline-start: 3px;
+  font-size: 0.9em;
+  line-height: 1;
+  color: var(--rx-ink-3);
+  text-decoration: none;
+  transition: color var(--rx-fast) var(--rx-ease), transform var(--rx-slow) var(--rx-ease);
+}
+:is([data-testid='tweetText'], article [dir='auto'].whitespace-pre-wrap) a[href^='https://t.co']:hover {
+  color: var(--rx-ink) !important;
+}
+:is([data-testid='tweetText'], article [dir='auto'].whitespace-pre-wrap) a[href^='https://t.co']:hover::after {
+  color: var(--rx-ink);
+  transform: translate(1px, -1px);
+}
+:is([data-testid='tweetText'], article [dir='auto'].whitespace-pre-wrap) a[href^='/']:not([href^='/hashtag']):not([href^='/search']) {
+  color: var(--rx-ink) !important;
+  font-weight: 500 !important;
+  text-decoration: none !important;
+}
+:is([data-testid='tweetText'], article [dir='auto'].whitespace-pre-wrap) a[href^='/']:not([href^='/hashtag']):not([href^='/search']):hover {
+  text-decoration: underline !important;
+  text-decoration-thickness: 1px !important;
+  text-underline-offset: 3px;
+  text-decoration-color: var(--rx-line-2) !important;
+}
+:is([data-testid='tweetText'], article [dir='auto'].whitespace-pre-wrap) a:is([href^='/hashtag'], [href^='/search']) {
+  color: var(--rx-ink-2) !important;
+  text-decoration: none !important;
+  font-weight: inherit !important;
+}
+:is([data-testid='tweetText'], article [dir='auto'].whitespace-pre-wrap) a:is([href^='/hashtag'], [href^='/search']):hover {
+  color: var(--rx-ink) !important;
+}
+
+/* "…" is pinned to the row's right edge, so the time lines up with "share".
+ * On hover the time slides left and "…" fades in where it was. */
+article:not([data-rx-focal]) [data-rx-un3] {
+  position: relative;
+}
+article:not([data-rx-focal]) [data-rx-caret] {
+  position: absolute !important;
+  right: -8px;
+  top: 50%;
+  transform: translateY(-50%);
+  margin: 0 !important;
+}
+
+/* ── ✦ High-signal posts: a small mark before the time; hover the post and
+ * it says why ("top 4% · 2.1% saved"). Nothing reflows. ── */
+article[data-rx-signal] [data-rx-time]::before {
+  content: '✦' !important;
+  display: inline-block;
+  line-height: 1;
+  margin-inline-end: 6px;
+  font-size: 0.85em;
+  color: var(--rx-accent);
+  transform: translateY(0.1em);
+  transition: none;
+}
+article[data-rx-signal]:hover [data-rx-time][data-rx-why]::before {
+  content: attr(data-rx-why) '  ✦' !important;
+  white-space: pre;
+  color: var(--rx-ink-3);
+  font-family: var(--rx-sys);
+}
+
+/* Menu headings ("Sort replies"): a plain label, no band. */
+[data-rx-menu-head],
+[data-rx-menu-head] * {
+  background-color: transparent !important;
+  font-family: var(--rx-sys) !important;
+  font-size: 12px !important;
+  font-weight: 400 !important;
+  color: var(--rx-ink-3) !important;
+}
+[data-rx-menu-head] {
+  border-bottom: 1px solid var(--rx-line) !important;
+  padding-block: 6px 8px !important;
+  min-height: 0 !important;
+}
+
+/* Replies sort: "sort · relevant ⌄", a labelled control, not a stray link. */
+html:not(#rx) [data-rx-sort] {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 7px;
+  text-decoration: none !important;
+  background: transparent !important;
+}
+html:not(#rx) [data-rx-sort]::before {
+  content: 'sort  ·';
+  white-space: pre;
+  font-family: var(--rx-sys);
+  font-size: var(--rx-meta);
+  color: var(--rx-ink-3);
+}
+html:not(#rx) [data-rx-sort] span {
+  font-family: var(--rx-sys) !important;
+  font-size: var(--rx-meta) !important;
+  font-weight: 400 !important;
+  color: var(--rx-ink-2) !important;
+  text-transform: var(--rx-case, lowercase);
+  text-decoration: none !important;
+}
+html:not(#rx) [data-rx-sort] svg {
+  display: inline-block !important;
+  width: 12px !important;
+  height: 12px !important;
+  color: var(--rx-ink-3) !important;
+}
+html:not(#rx) [data-rx-sort]:hover span,
+html:not(#rx) [data-rx-sort]:hover svg {
+  color: var(--rx-ink) !important;
+}
+
+/* ── "Show more": no fade, no extra row. The last line ends in "… more",
+ * and the cut text itself is what you tap (see index.ts); X's own link stays
+ * in the DOM, hidden, and gets the click. ── */
+html:not(#rx) article[data-rx-hasmore] :is([data-testid='tweetText'], [dir='auto'].whitespace-pre-wrap):not([role='link'] *)::after {
+  content: '\2009…\00a0more';
+  white-space: nowrap;
+  color: var(--rx-ink-2);
+  cursor: pointer;
+  transition: color var(--rx-fast) var(--rx-ease);
+}
+html:not(#rx) article[data-rx-hasmore] :is([data-testid='tweetText'], [dir='auto'].whitespace-pre-wrap):not([role='link'] *):hover::after {
+  color: var(--rx-ink);
+}
+:is([data-rx-more], [data-testid='tweet-text-show-more-link']) {
+  display: none !important;
+}
+
+/* The opened post's full date, month written out. */
+html:not(#rx) [data-rx-date],
+html:not(#rx) [data-rx-date] * {
+  font-size: 0 !important;
+}
+html:not(#rx) [data-rx-date]::after {
+  content: attr(data-rx-date);
+  font-family: var(--rx-sys);
+  font-size: var(--rx-meta);
+  color: var(--rx-ink-3);
+}
+
+/* ── Pinned: a tag beside the time ("• pinned  Nov 4"), not a row of its own ── */
+html[data-rx-app='classic'] article[data-rx-pinned] > div > div > div:first-child {
+  display: none !important;
+}
+html:not(#rx) article[data-rx-pinned] [data-rx-time]::before {
+  content: 'pinned' !important;
+  display: inline-block;
+  line-height: inherit;
+  margin-inline-start: 6px;
+  padding-inline-start: 11px;
+  margin-inline-end: 10px;
+  background: radial-gradient(circle at 3px 55%, var(--rx-accent) 2.5px, transparent 3px) no-repeat;
+  color: var(--rx-ink-3);
+  font-family: var(--rx-sys);
+  font-size: 1em;
+  transform: none;
+}
+
+/* First load: the column stays invisible until the first styling pass, then
+ * fades in, so stock X never flashes. A 1.5s fallback always reveals it. */
+html:not([data-rx-ready]) :is(main, [data-testid='primaryColumn']) {
+  opacity: 0 !important;
+}
+/* (Only for the moment after that first pass: X builds a new column when you
+ * change tabs on some pages, and a standing animation replayed the fade
+ * each time, which read as the page blinking.) */
+html[data-rx-in] :is(main, [data-testid='primaryColumn']) {
+  animation: rx-in 0.18s var(--rx-ease);
+}
+@keyframes rx-in {
+  from { opacity: 0; }
+}
+
+/* ── No glass anywhere: things that float are solid. Readable content always
+ * passes behind them, and see-through made it collide. ── */
+html:not(#rx) {
+  --rx-glass: var(--rx-elev);
+  --rx-glass-filter: none;
+}
+
+html:not(#rx) article[data-rx-pinned] [data-rx-time]::before {
+  vertical-align: baseline !important;
+  line-height: 1 !important;
+  font-weight: 400 !important;
+  color: var(--rx-ink-3) !important;
+}
+
+/* ✦ as a drawn 8px star, centered on the time's line (no font glyph metrics). */
+html:not(#rx) article[data-rx-signal] [data-rx-time]::before {
+  content: '' !important;
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-inline-end: 7px;
+  align-self: center;
+  vertical-align: middle;
+  background: var(--rx-accent);
+  clip-path: polygon(50% 0, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0 50%, 39% 39%);
+  transform: none;
+}
+html:not(#rx) article[data-rx-signal]:hover [data-rx-time][data-rx-why]::before {
+  content: attr(data-rx-why) !important;
+  width: auto;
+  height: auto;
+  background: none;
+  clip-path: none;
+  color: var(--rx-ink-3);
+  font-family: var(--rx-sys);
+  font-size: var(--rx-meta);
+  margin-inline-end: 10px;
+}
+
+/* "read more" unveil: the mask starts at the old cut and runs to the end. */
+article[data-rx-unveil] :is([data-testid='tweetText'], [dir='auto'].whitespace-pre-wrap) {
+  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 3em), transparent) !important;
+  mask-image: linear-gradient(to bottom, #000 calc(100% - 3em), transparent) !important;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  animation: rx-unveil 0.7s var(--rx-ease) both;
+}
+@keyframes rx-unveil {
+  from { -webkit-mask-size: 100% calc(var(--rx-h0, 0px) + 2.6em); mask-size: 100% calc(var(--rx-h0, 0px) + 2.6em); }
+  to { -webkit-mask-size: 100% calc(100% + 3em); mask-size: 100% calc(100% + 3em); }
+}
+
+/* ── Menus, rebuilt: a short list of lowercase words. No icons, rows inset
+ * with a soft hover, destructive items last under a hairline. ── */
+[role='menu'] {
+  min-width: 0 !important;
+  width: auto !important;
+  max-width: 280px !important;
+  padding: 5px !important;
+  border-radius: 12px !important;
+}
+[role='menu'] [role^='menuitem'] {
+  padding: 7px 12px !important;
+  border-radius: 7px !important;
+  gap: 0 !important;
+}
+[role='menu'] [role^='menuitem'] [dir] {
+  font-family: var(--rx-sys) !important;
+  font-size: 13.5px !important;
+  line-height: 20px !important;
+  font-weight: 400 !important;
+  color: var(--rx-ink) !important;
+  text-transform: var(--rx-case, lowercase);
+}
+[role='menu'] [role='menuitem'] > div:first-child:has(> svg) {
+  display: none !important;
+}
+[role='menu'] [role='menuitem']:has(> div:first-child > svg) > div:not(:first-child) {
+  margin-inline-start: 0 !important;
+  padding-inline-start: 0 !important;
+}
+[role='menu'] [data-rx-danger-list] {
+  display: flex !important;
+  flex-direction: column !important;
+}
+[role='menu'] [data-rx-danger] {
+  order: 99;
+  margin-top: 6px !important;
+  position: relative;
+}
+[role='menu'] [data-rx-danger]::before {
+  content: '';
+  position: absolute;
+  inset: -4px 6px auto;
+  height: 1px;
+  background: var(--rx-line);
+}
+[role='menu'] [data-rx-danger] [dir] {
+  color: #e5484d !important;
+}
+[role='menu'] [data-rx-danger] ~ [data-rx-danger] {
+  margin-top: 0 !important;
+}
+[role='menu'] [data-rx-danger] ~ [data-rx-danger]::before {
+  content: none;
+}
+
+/* Spinners inside tab bars (X shows one in a tab while it loads): gone; the
+ * loading dots below the tabs say the same thing, without covering a tab. */
+html:not(#rx) :is(nav, [role='tablist']) [role='progressbar'] {
+  display: none !important;
+}
+
+/* Pinned and high-signal at once: the "• pinned" tag wins. (The pinned
+ * padding stretched the drawn star into a wide cross.) */
+html:not(#rx) article[data-rx-pinned][data-rx-signal] [data-rx-time]::before,
+html:not(#rx) article[data-rx-pinned][data-rx-signal]:hover [data-rx-time][data-rx-why]::before {
+  content: 'pinned' !important;
+  width: auto;
+  height: auto;
+  clip-path: none;
+  align-self: auto;
+  vertical-align: baseline;
+  margin-inline: 6px 10px;
+  padding-inline-start: 11px;
+  background: radial-gradient(circle at 3px 55%, var(--rx-accent) 2.5px, transparent 3px) no-repeat;
+  color: var(--rx-ink-3);
+  font-family: var(--rx-sys);
+  font-size: 1em;
+}
+/* A popover's own colored marks (the blue check in "Verified account") in ink. */
+[data-rx-popover] svg[data-testid='icon-verified'],
+[data-rx-popover] svg {
+  color: var(--rx-ink-3) !important;
+  fill: currentColor;
+}
+[data-rx-popover] a,
+[data-rx-popover] a span {
+  color: var(--rx-ink) !important;
+}
+
+/* X's upsell inside a popover ("Upgrade to get verified") goes. */
+[data-rx-popover] a[href*='premium_sign_up'] {
+  display: none !important;
+}

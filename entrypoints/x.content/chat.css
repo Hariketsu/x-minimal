@@ -1,0 +1,1162 @@
+/* x–minimal inside X Chat. The chat app is a separate Tailwind app mounted in
+ * a shadow root (div[data-testid=xchatEmbedRoute]); this sheet is appended to
+ * that root by the content script, after the --x-* token map from base.css.
+ * Hooks are X's own data-testid="dm-…" names. */
+
+[data-xchat-root]:not(#rx) {
+  font-family: var(--rx-sans) !important;
+  background: var(--rx-bg) !important;
+  color: var(--rx-ink);
+  -webkit-font-smoothing: antialiased;
+  --chat-accent: var(--rx-ink) !important;
+  --color-brand: var(--rx-ink) !important;
+}
+[data-xchat-root]:not(#rx) :is(.font-chirp, input, textarea, button) {
+  font-family: inherit !important;
+}
+[data-xchat-root]:not(#rx)[data-theme='dark'] {
+  --chat-accent: 0 0% 17% !important;
+}
+[data-xchat-root]:not(#rx)[data-theme='light'] {
+  --chat-accent: 60 4% 90% !important;
+}
+
+/* ── Shell: two panes, one hairline between ── */
+:not(#rx) [data-testid='dm-inbox-panel'] {
+  border-color: var(--rx-line) !important;
+}
+/* Both headers sit on the rail's first line (center 46.5px from the top). */
+:not(#rx) [data-testid='dm-inbox-header'] {
+  padding-top: 14px;
+}
+:not(#rx) [data-testid='dm-conversation-header-layer'] {
+  top: 14px !important;
+}
+:not(#rx) [data-testid='dm-message-scroller'] {
+  padding-top: 14px;
+}
+
+/* ── Buttons: words and hairlines, no pills ── */
+:not(#rx) .x-button {
+  border-radius: 6px !important;
+  text-transform: var(--rx-case, lowercase);
+  box-shadow: none !important;
+}
+
+/* ── Inbox ── */
+:not(#rx) [data-testid='dm-inbox-header-main'] {
+  padding-inline: var(--rx-gutter) 16px !important;
+}
+:not(#rx) [data-testid='dm-inbox-title'] {
+  font-size: 15.5px !important;
+  line-height: 20px !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.012em;
+  text-transform: var(--rx-case, lowercase);
+  color: var(--rx-ink) !important;
+}
+:not(#rx) :is([data-testid='dm-inbox-dropdown-trigger'], [data-testid='dm-new-chat-button'], [data-testid='dm-conversation-header'] .x-button, [data-testid='dm-composer-container'] .x-button) {
+  background: transparent !important;
+  border-color: transparent !important;
+  color: var(--rx-ink-2) !important;
+  font-size: var(--rx-meta) !important;
+  transition: color var(--rx-fast) var(--rx-ease);
+}
+:not(#rx) :is([data-testid='dm-inbox-dropdown-trigger'], [data-testid='dm-new-chat-button'], [data-testid='dm-conversation-header'] .x-button, [data-testid='dm-composer-container'] .x-button):hover {
+  color: var(--rx-ink) !important;
+}
+:not(#rx) [data-testid='dm-conversation-header'] span.bg-primary {
+  background: transparent !important;
+}
+/* Search: a line to type on, not a capsule. */
+:not(#rx) [data-testid='dm-search-bar'] {
+  padding-inline: var(--rx-gutter) 16px !important;
+}
+:not(#rx) [data-testid='dm-search-input'] {
+  background: transparent !important;
+  border: 0 !important;
+  border-bottom: 1px solid var(--rx-line) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  outline: 0 !important;
+  padding-inline: 24px 0 !important;
+  height: 36px !important;
+  font-size: 13.5px !important;
+  transition: border-color var(--rx-fast) var(--rx-ease);
+}
+:not(#rx) [data-testid='dm-search-input']:focus {
+  border-bottom-color: var(--rx-ink-3) !important;
+}
+:not(#rx) [data-testid='dm-search-input']::placeholder {
+  color: var(--rx-ink-3) !important;
+  text-transform: var(--rx-case, lowercase);
+}
+:not(#rx) [data-testid='dm-search-bar'] span.absolute.start-3 {
+  inset-inline-start: 0 !important;
+  color: var(--rx-ink-3) !important;
+}
+:not(#rx) [data-testid='dm-search-bar'] span.absolute.start-3 svg {
+  width: 14px !important;
+  height: 14px !important;
+}
+:not(#rx) [data-testid='dm-conversation-scroller'] {
+  border-top-color: transparent !important;
+}
+/* Rows: the feed's 32px avatar on the gutter, name over one gray line. */
+:not(#rx) [data-inbox-row] {
+  margin-inline: calc(var(--rx-gutter) - 8px) 8px !important;
+  gap: 12px !important;
+  border-radius: 6px !important;
+}
+:not(#rx) [data-inbox-row] > div:first-child {
+  padding-block: 10px !important;
+}
+/* (Any 48px avatar box in the row's first column, not only one holding a
+ * photo: Grok's is drawn, not an image, and stayed at X's size.) */
+:not(#rx) [data-inbox-row] .rounded-full:has(> img),
+:not(#rx) [data-inbox-row] > div:first-child :is(.size-12, .min-w-12),
+:not(#rx) [data-inbox-row] button[aria-label='View profile'] {
+  width: 32px !important;
+  height: 32px !important;
+  min-width: 32px !important;
+  min-height: 32px !important;
+}
+:not(#rx) [data-inbox-row] .text-body {
+  font-size: 14px !important;
+  line-height: 19px !important;
+}
+:not(#rx) [data-inbox-row] .text-body.font-medium {
+  font-weight: 500 !important;
+}
+:not(#rx) [data-inbox-row] .text-secondary {
+  font-size: 13px !important;
+  color: var(--rx-ink-3) !important;
+}
+:not(#rx) [data-inbox-row] .gap-1 {
+  gap: 1px !important;
+}
+:not(#rx) [data-inbox-row] .x-button {
+  height: 26px !important;
+  padding-inline: 10px !important;
+  background: transparent !important;
+  border: 1px solid var(--rx-line-2) !important;
+  color: var(--rx-ink) !important;
+  font-size: 12.5px !important;
+  font-weight: 400 !important;
+}
+:not(#rx) [data-inbox-row] .x-button:hover {
+  border-color: var(--rx-ink-3) !important;
+}
+:not(#rx) [data-inbox-row] .x-button span {
+  font-size: inherit !important;
+}
+/* Section labels and the empty inbox: small gray lowercase lines on the gutter. */
+:not(#rx) [data-testid='dm-conversation-scroller'] h2 {
+  padding: 18px var(--rx-gutter) 6px !important;
+  font-size: 12px !important;
+  line-height: 16px !important;
+  font-weight: 400 !important;
+  text-transform: var(--rx-case, lowercase);
+  color: var(--rx-ink-3) !important;
+}
+:not(#rx) [data-testid='dm-cold-inbox-header'] {
+  align-items: flex-start !important;
+  text-align: start !important;
+  padding: 14px var(--rx-gutter) 6px !important;
+}
+:not(#rx) [data-testid='dm-cold-inbox-header'] > svg,
+:not(#rx) [data-testid='dm-cold-inbox-header'] > .border-t {
+  display: none !important;
+}
+:not(#rx) [data-testid='dm-cold-inbox-header'] > div {
+  margin: 0 !important;
+  font-size: 13.5px !important;
+  line-height: 20px !important;
+  font-weight: 400 !important;
+  text-transform: var(--rx-case, lowercase);
+}
+:not(#rx) [data-testid='dm-cold-inbox-header'] > div.text-secondary {
+  color: var(--rx-ink-3) !important;
+}
+
+/* ── Conversation ── */
+:not(#rx) [data-testid='dm-conversation-header'] .rounded-full:has(> img) {
+  width: 32px !important;
+  height: 32px !important;
+  min-width: 32px !important;
+  min-height: 32px !important;
+}
+:not(#rx) [data-testid='dm-conversation-header'] a {
+  align-items: center;
+  gap: 12px !important;
+}
+:not(#rx) [data-testid='dm-conversation-username'] {
+  font-size: 14px !important;
+  font-weight: 500 !important;
+}
+:not(#rx) [data-testid='dm-conversation-header'] .text-gray-700 {
+  color: var(--rx-ink-3) !important;
+  text-transform: var(--rx-case, lowercase);
+}
+:not(#rx) [data-testid='dm-conversation-header'] .text-gray-700 span {
+  font-size: 12px !important;
+}
+/* X fades the header and composer over the messages with stacked gradients;
+ * here they are solid, like every other header in x–minimal. */
+:not(#rx) [data-testid='dm-conversation-header'] > .absolute.inset-0 {
+  background: var(--rx-bg) !important;
+}
+:not(#rx) [data-testid='dm-conversation-header'] > .absolute.inset-0 > div {
+  display: none !important;
+}
+:not(#rx) [data-testid='dm-conversation-header-item'] {
+  font-size: 13px !important;
+  color: var(--rx-ink-3) !important;
+  text-transform: var(--rx-case, lowercase);
+}
+:not(#rx) [data-testid='dm-conversation-header-item'] .x-button,
+:not(#rx) [data-testid='dm-composer-wave-suggestion'],
+:not(#rx) [data-testid='dm-composer-container'] .flex-wrap .x-button {
+  height: 28px !important;
+  padding-inline: 10px !important;
+  background: transparent !important;
+  border: 1px solid var(--rx-line-2) !important;
+  color: var(--rx-ink) !important;
+  font-size: 12.5px !important;
+  font-weight: 400 !important;
+}
+/* Composer: a hairline box; its tools are plain gray icons. */
+:not(#rx) [data-testid='dm-composer-input-container'] {
+  background: transparent !important;
+  border: 1px solid var(--rx-line) !important;
+  border-radius: 10px !important;
+  box-shadow: none !important;
+  transition: border-color var(--rx-fast) var(--rx-ease);
+}
+:not(#rx) [data-testid='dm-composer-input-container']:focus-within {
+  border-color: var(--rx-line-2) !important;
+}
+:not(#rx) [data-testid='dm-composer-textarea'] {
+  font-size: 14.5px !important;
+}
+:not(#rx) [data-testid='dm-composer-textarea']::placeholder {
+  color: var(--rx-ink-3) !important;
+  text-transform: var(--rx-case, lowercase);
+}
+/* Nothing open: two lines of text and one button. */
+:not(#rx) [data-testid='dm-empty-conversation-state'] > .rounded-full {
+  display: none !important;
+}
+:not(#rx) [data-testid='dm-empty-conversation-title'] {
+  font-size: 15.5px !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.012em;
+  text-transform: var(--rx-case, lowercase);
+}
+:not(#rx) [data-testid='dm-empty-conversation-description'] {
+  font-size: 13.5px !important;
+  color: var(--rx-ink-3) !important;
+  text-transform: var(--rx-case, lowercase);
+}
+:not(#rx) [data-testid^='dm-empty-conversation-new'] {
+  height: 30px !important;
+  padding-inline: 12px !important;
+  font-size: 13px !important;
+}
+:not(#rx) [data-inbox-row] .font-bold,
+:not(#rx) [data-testid='dm-conversation-username'] .font-bold {
+  font-weight: 500 !important;
+}
+
+/* ── Messages ──
+ * Bubbles stay (who said what is the content here) but lose the pill: a 10px
+ * corner, the reading size, theirs on the surface color and yours a step
+ * lighter. System lines and receipts are small gray lowercase. */
+[data-xchat-root]:not(#rx) {
+  --radius-chat-bubble: 10px;
+}
+:not(#rx) [data-dm-message-row] [data-testid^='message-text'] {
+  padding: 7px 11px !important;
+  /* Mixed from ink and ground, so it shows on any ground (classic lends the
+   * page's own black to --rx-surface, which would make this invisible). */
+  background-color: color-mix(in srgb, var(--rx-ink) 8%, var(--rx-bg)) !important;
+}
+:not(#rx) [data-dm-message-row].justify-end [data-testid^='message-text'] {
+  background-color: color-mix(in srgb, var(--rx-ink) 16%, var(--rx-bg)) !important;
+}
+:not(#rx) [data-dm-message-row] [data-testid^='message-text'] > div {
+  color: var(--rx-ink) !important;
+}
+:not(#rx) [data-dm-message-row] [data-message-text],
+:not(#rx) [data-dm-message-row] [data-message-text] span {
+  font-size: 14.5px !important;
+  line-height: 21px !important;
+  letter-spacing: -0.004em;
+}
+:not(#rx) [data-testid='message-status-line'],
+:not(#rx) [data-testid='message-status-line'] :is(span, button) {
+  font-size: 11.5px !important;
+  color: var(--rx-ink-3) !important;
+  text-transform: var(--rx-case, lowercase);
+}
+:not(#rx) [data-dm-item-key] .text-subtext2.text-center {
+  font-size: 11.5px !important;
+  font-weight: 400 !important;
+  color: var(--rx-ink-3) !important;
+  text-transform: var(--rx-case, lowercase);
+}
+/* The open conversation's row: no slab; its preview line turns to ink. */
+:not(#rx) [data-testid^='dm-conversation-item'] [data-inbox-row] {
+  background-color: transparent !important;
+}
+:not(#rx) [data-testid^='dm-conversation-item'][data-selected='true'] [data-inbox-row] .text-secondary {
+  color: var(--rx-ink) !important;
+}
+:not(#rx) [data-testid^='dm-conversation-item'] [data-inbox-row]:hover .text-secondary {
+  color: var(--rx-ink-2) !important;
+}
+
+/* ── Menus and popovers (filter, ⋯, message actions) ──
+ * They render in the chat app's own portal. One solid panel, 13.5px rows,
+ * lowercase, gray icons. */
+:not(#rx) :is([role='menu'], [data-slot='xds-menu-content'], [data-slot='xds-context-menu-content'], [data-slot='popover-content'], [data-slot='hover-card-content']) {
+  background: var(--rx-bg) !important;
+  border: 1px solid var(--rx-line-2) !important;
+  border-radius: 10px !important;
+  box-shadow: var(--rx-shadow) !important;
+  font-family: var(--rx-sans) !important;
+}
+:not(#rx) :is([role='menu'], [data-slot='xds-menu-content'], [data-slot='xds-context-menu-content']) :is([role^='menuitem'], [data-slot*='menu-item'], [data-slot*='menu-label']) {
+  font-size: 13.5px !important;
+  line-height: 20px !important;
+  font-weight: 400 !important;
+  min-height: 0 !important;
+  padding-block: 6px !important;
+  border-radius: 6px !important;
+  text-transform: var(--rx-case, lowercase);
+}
+:not(#rx) :is([role='menu'], [data-slot='xds-menu-content'], [data-slot='xds-context-menu-content']) :is([role^='menuitem'], [data-slot*='menu-item']) * {
+  font-size: inherit !important;
+  font-weight: inherit !important;
+}
+:not(#rx) :is([role='menu'], [data-slot='xds-menu-content'], [data-slot='xds-context-menu-content']) [data-slot*='menu-label'] {
+  font-size: 12px !important;
+  color: var(--rx-ink-3) !important;
+}
+:not(#rx) :is([role='menu'], [data-slot='xds-menu-content'], [data-slot='xds-context-menu-content']) svg {
+  width: 15px !important;
+  height: 15px !important;
+  color: var(--rx-ink-2);
+}
+:not(#rx) [role='menu'] [role='group'] > [aria-hidden='true'] {
+  font-size: 12px !important;
+  font-weight: 400 !important;
+  color: var(--rx-ink-3) !important;
+  text-transform: var(--rx-case, lowercase);
+}
+
+/* ── Anchored popups (reaction picker, who-reacted, emoji) ──
+ * The same solid hairline panel as the menus, 10px corner, no pill. */
+:not(#rx) [role='dialog'].x-anchored-popup-motion {
+  border: 1px solid var(--rx-line-2) !important;
+  border-radius: 10px !important;
+  background: var(--rx-bg) !important;
+  box-shadow: var(--rx-shadow) !important;
+  overflow: hidden;
+}
+:not(#rx) [role='dialog'].x-anchored-popup-motion > .bg-gray-0 {
+  background: var(--rx-bg) !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  padding: 6px !important;
+  gap: 2px !important;
+  /* Opened from the keyboard it drew a white ring inside the hairline. */
+  outline: 0 !important;
+}
+:not(#rx) [role='dialog'].x-anchored-popup-motion button.rounded {
+  border-radius: 6px !important;
+}
+/* A reaction under a message: a small hairline chip. */
+:not(#rx) [data-dm-message-row] :is(button[aria-label^='Who reacted'], .flex-row.-mt-2\.5 button) {
+  border: 1px solid var(--rx-line-2) !important;
+  border-radius: 6px !important;
+  background: var(--rx-bg) !important;
+  padding-inline: 5px !important;
+}
+/* The three actions beside a hovered message: plain gray icons. */
+:not(#rx) [data-dm-message-row] :is([data-testid^='message-reaction-button'], [data-testid^='message-reply-button'], [data-testid^='message-overflow-button']) {
+  background: transparent !important;
+  color: var(--rx-ink-3) !important;
+  width: 26px !important;
+  height: 26px !important;
+}
+:not(#rx) [data-dm-message-row] :is([data-testid^='message-reaction-button'], [data-testid^='message-reply-button'], [data-testid^='message-overflow-button']):hover {
+  color: var(--rx-ink) !important;
+}
+/* The header was moved down 14px to sit on the rail's first line; the strip
+ * above it is filled, so messages can't show through as they scroll under. */
+:not(#rx) [data-testid='dm-conversation-header-layer']::before {
+  content: '';
+  position: absolute;
+  inset: -14px 0 auto 0;
+  height: 14px;
+  background: var(--rx-bg);
+}
+
+/* The message a reply quotes: a small hairline chip in the second ink, the
+ * same on both sides (X tints the incoming one with its chat accent). */
+:not(#rx) [data-dm-message-row] .rounded-chat.px-3 {
+  background: transparent !important;
+  border: 1px solid var(--rx-line-2) !important;
+  border-radius: 8px !important;
+  color: var(--rx-ink-2) !important;
+}
+:not(#rx) [data-dm-message-row] .rounded-chat.px-3 span {
+  color: var(--rx-ink-2) !important;
+  font-size: 12.5px !important;
+}
+
+/* On paper the same mixes read as gray slabs: theirs is a hairline box on
+ * the ground, yours a faint tint. */
+[data-xchat-root][data-theme='light']:not(#rx) [data-dm-message-row] [data-testid^='message-text'] {
+  background-color: var(--rx-bg) !important;
+  box-shadow: inset 0 0 0 1px var(--rx-line-2);
+}
+[data-xchat-root][data-theme='light']:not(#rx) [data-dm-message-row].justify-end [data-testid^='message-text'] {
+  background-color: color-mix(in srgb, var(--rx-ink) 6%, var(--rx-bg)) !important;
+  box-shadow: none;
+}
+
+/* ══ Chat, stacked (tune → chat threads) ══
+ * The shape of a post, and of most chat apps people know: the sender's face
+ * in the gutter, name and time on the first line, then that person's
+ * messages under it on the 60px text edge until someone else speaks. No
+ * bubbles and no sides. Name, time and face are put on each row by the
+ * content script (data-rx-who, data-rx-when, --rx-av). */
+:host([data-rx-chat='stacked']) [data-dm-message-row]:not(#rx):not(#q) {
+  justify-content: flex-start !important;
+  flex-wrap: wrap;
+  column-gap: 8px;
+  /* 104px on the right is where react, reply and more appear on hover: a
+   * long line used to run underneath them. */
+  padding: 1px 104px 1px 60px !important;
+  position: relative;
+}
+/* Reactions: X tucks them 10px up into the bubble's bottom edge and 12px in
+ * from its side. With no bubble that put the chip on top of the last line
+ * of the message. They sit under the text, on the text edge. */
+:host([data-rx-chat='stacked']) [data-dm-message-row]:not(#rx):not(#q) .flex-row.-mt-2\.5 {
+  justify-content: flex-start !important;
+  margin: 3px 0 2px !important;
+}
+:host([data-rx-chat='stacked']) [data-dm-message-row]:not(#rx):not(#q):hover > .absolute.inset-0 {
+  background: var(--rx-hover-faint);
+}
+/* The face, drawn by the row's own overlay box. */
+:host([data-rx-chat='stacked']) [data-dm-message-row]:not(#rx):not(#q) > .absolute.inset-0::before {
+  content: '';
+  position: absolute;
+  left: 16px;
+  top: 13px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--rx-av, none) center / cover no-repeat, color-mix(in srgb, var(--rx-ink) 12%, var(--rx-bg));
+}
+:host([data-rx-chat='stacked']) [data-dm-message-row][data-rx-who]:not(#rx):not(#q)::before,
+:host([data-rx-chat='stacked']) [data-dm-message-row][data-rx-who]:not(#rx):not(#q)::after {
+  position: relative;
+  z-index: 1;
+  margin-top: 12px;
+  line-height: 18px;
+  text-transform: var(--rx-case, lowercase);
+}
+:host([data-rx-chat='stacked']) [data-dm-message-row][data-rx-who]:not(#rx):not(#q)::before {
+  content: attr(data-rx-who);
+  order: 0;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--rx-ink);
+}
+:host([data-rx-chat='stacked']) [data-dm-message-row][data-rx-who]:not(#rx):not(#q)::after {
+  content: attr(data-rx-when);
+  order: 1;
+  font-size: 12px;
+  color: var(--rx-ink-3);
+}
+/* The same person again (data-rx-run='cont', set once per message by the
+ * content script): no face and no name; the time waits in the gutter for a hover. */
+:host([data-rx-chat='stacked']) [data-dm-message-row][data-rx-run='cont']:not(#rx):not(#q)::before {
+  content: none;
+}
+:host([data-rx-chat='stacked']) [data-dm-message-row][data-rx-run='cont']:not(#rx):not(#q) > .absolute.inset-0::before {
+  content: none;
+}
+:host([data-rx-chat='stacked']) [data-dm-message-row][data-rx-run='cont']:not(#rx):not(#q)::after {
+  position: absolute;
+  left: 4px;
+  top: 5px;
+  width: 50px;
+  margin: 0;
+  text-align: right;
+  font-size: 10px;
+  line-height: 14px;
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity var(--rx-fast) var(--rx-ease);
+}
+:host([data-rx-chat='stacked']) [data-dm-message-row][data-rx-run='cont']:not(#rx):not(#q):hover::after {
+  opacity: 1;
+}
+:host([data-rx-chat='stacked']) [data-dm-message-row]:not(#rx):not(#q) > .grid {
+  order: 2;
+  flex: 0 0 100%;
+  max-width: 100% !important;
+  margin: 0 !important;
+  justify-items: start;
+  grid-template-columns: minmax(0, 1fr) !important;
+}
+:host([data-rx-chat='stacked']) [data-dm-message-row]:not(#rx):not(#q) > .grid > * {
+  grid-column: 1 !important;
+  justify-self: start !important;
+}
+:host([data-rx-chat='stacked']) [data-dm-message-row]:not(#rx):not(#q) > .grid > .flex-col {
+  width: 100%;
+}
+:host([data-rx-chat='stacked']) [data-dm-message-row]:not(#rx):not(#q) :is(.items-end, .items-start) {
+  align-items: flex-start !important;
+}
+:host([data-rx-chat='stacked']) [data-dm-message-row]:not(#rx):not(#q) .justify-end {
+  justify-content: flex-start !important;
+}
+:host([data-rx-chat='stacked']) [data-dm-message-row]:not(#rx):not(#q) [data-testid^='message-text'] {
+  background: transparent !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  border-radius: 0 !important;
+  max-width: 34em;
+}
+/* React, reply, more: at the row's right end, on hover. */
+:host([data-rx-chat='stacked']) [data-dm-message-row]:not(#rx):not(#q) .rounded-chat-bubble.outline-hidden {
+  position: static !important;
+  width: 100%;
+}
+:host([data-rx-chat='stacked']) [data-dm-message-row]:not(#rx):not(#q) .rounded-chat-bubble.outline-hidden > .absolute.z-20 {
+  inset: 0 0 auto auto !important;
+  height: 22px;
+  transform: none !important;
+}
+:host([data-rx-chat='stacked']) [data-dm-message-row]:not(#rx):not(#q) [data-testid='message-status-line'] {
+  padding: 0 !important;
+}
+/* A quoted message: an indented gray line above the reply. */
+:host([data-rx-chat='stacked']) [data-dm-message-row]:not(#rx):not(#q) .rounded-chat.px-3 {
+  border: 0 !important;
+  border-inline-start: 1px solid var(--rx-line-2) !important;
+  border-radius: 0 !important;
+  padding: 0 0 0 10px !important;
+}
+:host([data-rx-chat='stacked']) [data-dm-message-row]:not(#rx):not(#q) .text-secondary.px-2 {
+  padding-inline: 0 !important;
+}
+/* Reactions: X hangs the chip over a bubble's corner. With no bubble it
+ * sits in the flow under the words. */
+:host([data-rx-chat='stacked']) [data-dm-message-row]:not(#rx):not(#q) :is(div, span):has(> button[aria-label^='Who reacted']),
+:host([data-rx-chat='stacked']) [data-dm-message-row]:not(#rx):not(#q) :is(div, span):has(> :is(div, span) > button[aria-label^='Who reacted']) {
+  position: static !important;
+  margin: 3px 0 2px !important;
+  transform: none !important;
+  inset: auto !important;
+  padding: 0 !important;
+  justify-content: flex-start !important;
+}
+/* Day marks: a hairline across the thread with the label on it. */
+:host([data-rx-chat='stacked']) [data-dm-item-key^='dateBoundary']:not(#rx):not(#q) .justify-center {
+  justify-content: center !important;
+  align-items: center !important;
+  gap: 12px;
+  margin: 18px 16px 4px !important;
+  padding: 0 !important;
+}
+:host([data-rx-chat='stacked']) [data-dm-item-key^='dateBoundary']:not(#rx):not(#q) .justify-center::before,
+:host([data-rx-chat='stacked']) [data-dm-item-key^='dateBoundary']:not(#rx):not(#q) .justify-center::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--rx-line);
+}
+/* System notes (encrypted, request accepted): the thread speaking, not a
+ * person, so they share the day mark's centered tier: small gray lines in the
+ * middle, with air above and below the group. Exact repeats are dropped. */
+:host([data-rx-chat='stacked']) [data-rx-sys]:not(#rx):not(#q) .justify-center:has(> .text-subtext2) {
+  justify-content: center !important;
+  margin: 2px 16px !important;
+  padding: 0 !important;
+}
+:host([data-rx-chat='stacked']) [data-rx-sys]:not(#rx):not(#q) .justify-center > .text-subtext2 {
+  font-size: 11px !important;
+  line-height: 15px !important;
+}
+:host([data-rx-chat='stacked']) :not([data-rx-sys]) + [data-rx-sys]:not(#rx):not(#q) .justify-center:has(> .text-subtext2) {
+  margin-top: 14px !important;
+}
+:host([data-rx-chat='stacked']) [data-rx-sys]:not(#rx):not(#q):has(+ :not([data-rx-sys])) .justify-center:has(> .text-subtext2) {
+  margin-bottom: 6px !important;
+}
+:host([data-rx-chat='stacked']) [data-rx-sys='dup']:not(#rx):not(#q) > * {
+  display: none !important;
+}
+/* Receipts (sent, delivered, seen): a small gray line directly under the
+ * message they belong to, on the text edge. (They used to sit alone at the
+ * far right of the row, a long way from the words they were about.) */
+:host([data-rx-chat='stacked']) [data-dm-message-row]:not(#rx):not(#q) > .grid > div:has(> [data-testid='message-status-line']) {
+  position: static !important;
+  grid-column: 1 / -1;
+  justify-self: start;
+  left: auto !important;
+  width: auto !important;
+  padding: 0 !important;
+  margin-top: 1px;
+}
+:host([data-rx-chat='stacked']) [data-dm-message-row]:not(#rx):not(#q) [data-testid='message-status-line']:not(#z) {
+  justify-content: flex-start !important;
+  padding: 0 !important;
+}
+:host([data-rx-chat='stacked']) [data-dm-message-row]:not(#rx):not(#q) [data-testid='message-status-line']:not(#z) :is(span, button) {
+  font-size: 11px !important;
+  line-height: 15px !important;
+  color: var(--rx-ink-3) !important;
+}
+
+/* Verified checks follow tune → verified badges, as on the rest of X. */
+:host([data-rx-badges='ink']) svg[data-icon='icon-verified']:not(#rx) {
+  fill: var(--rx-ink) !important;
+  color: var(--rx-ink) !important;
+}
+:host([data-rx-badges='hide']) [aria-label='Verified account']:not(#rx) {
+  display: none !important;
+}
+/* "You follow them" under a suggested name: an interface line, so lowercase. */
+:not(#rx) [data-testid='dm-conversation-scroller'] .text-secondary.line-clamp-1 {
+  text-transform: var(--rx-case, lowercase);
+}
+/* The conversation's info dialog: its actions and settings rows are
+ * interface labels, so lowercase; the name and handle keep their case. */
+:not(#rx) [role='dialog'] [data-slot='xds-list-label'],
+:not(#rx) [role='dialog'] ul[role='list'] li button,
+:not(#rx) [role='dialog'] .justify-center > .flex-col.items-center > .text-body.font-normal {
+  text-transform: var(--rx-case, lowercase);
+}
+/* X's blue inside chat (unread times and dots, links in system lines) is
+ * ink, like the accent everywhere else. The verified check has its own token. */
+[data-xchat-root]:not(#rx)[data-theme='dark'] {
+  --color-blue-500: 45 9% 92% !important;
+}
+[data-xchat-root]:not(#rx)[data-theme='light'] {
+  --color-blue-500: 0 0% 9% !important;
+}
+/* A pinned conversation (Grok Bot, or one you pinned) is a row like the rest:
+ * the same 32px face and no gray slab behind it. */
+:not(#rx) [data-inbox-row] {
+  background-color: transparent !important;
+}
+
+/* The conversation list, with more air: 13px above and below each row, 3px
+ * between the name and the preview line, and the badges a little off the name. */
+:not(#rx) [data-inbox-row] > div:first-child {
+  padding-block: 13px !important;
+}
+:not(#rx) [data-inbox-row] .gap-1 {
+  gap: 3px !important;
+}
+:not(#rx) [data-inbox-row] .text-body.font-medium .gap-1 {
+  gap: 4px !important;
+}
+
+/* ── "Send via chat" (the share dialog) ──
+ * The same panel as every other dialog: a lowercase title, search as a
+ * line to type on, 32px faces, ink badges, lowercase hints. */
+:not(#rx) .bg-modal {
+  background-color: var(--rx-elev, var(--rx-surface)) !important;
+  border-radius: 10px !important;
+}
+:not(#rx) .bg-modal .text-headline2 {
+  font-size: 15px !important;
+  line-height: 20px !important;
+  font-weight: 500 !important;
+  letter-spacing: 0 !important;
+  text-transform: var(--rx-case, lowercase);
+}
+:not(#rx) .bg-modal .justify-center:has(> .text-headline2) {
+  justify-content: flex-start !important;
+}
+:not(#rx) .bg-modal input {
+  border: 0 !important;
+  border-bottom: 1px solid var(--rx-line-2) !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  outline: 0 !important;
+  font-size: 14px !important;
+}
+:not(#rx) .bg-modal input::placeholder {
+  text-transform: var(--rx-case, lowercase);
+  color: var(--rx-ink-3) !important;
+}
+:not(#rx) .bg-modal [role='option'] {
+  border-radius: 6px !important;
+}
+:not(#rx) .bg-modal [role='option'] :is(img, .rounded-full:has(> img)) {
+  width: 32px !important;
+  height: 32px !important;
+  min-width: 32px !important;
+}
+:not(#rx) .bg-modal [role='option'] .text-body {
+  font-size: 14px !important;
+  line-height: 19px !important;
+}
+:not(#rx) .bg-modal [role='option'] .font-bold,
+:not(#rx) .bg-modal [role='option'] .font-medium {
+  font-weight: 500 !important;
+}
+:not(#rx) .bg-modal [role='option'] .text-secondary {
+  font-size: 13px !important;
+  color: var(--rx-ink-3) !important;
+}
+:not(#rx) .bg-modal [role='option'] .rounded-full:has(> img),
+:not(#rx) .bg-modal [role='option'] .isolate:has(img) {
+  width: 32px !important;
+  height: 32px !important;
+  min-height: 0 !important;
+}
+:not(#rx) .bg-modal [role='option'] .text-secondary {
+  text-transform: none;
+}
+
+/* ── "New message" ──
+ * The same panel, but its people are not role=option and nothing in it
+ * shared an edge: the title sat at 0, "To:" at 12, faces at 8, "create a
+ * group" at 16. Now the title, "to", the group icon and the faces start on
+ * one line, and names start on a second. The list and the button reach 8px
+ * into the padding so a hovered row's ground has room around the face. */
+:not(#rx) .bg-modal [data-testid='new-dm-suggestions-list'],
+:not(#rx) .bg-modal [data-testid='new-dm-create-group-button'] {
+  width: calc(100% + 16px) !important;
+  max-width: none !important;
+  margin-inline: -8px !important;
+}
+:not(#rx) .bg-modal [data-testid='new-dm-create-group-button'] {
+  padding-inline: 8px !important;
+  gap: 10px !important;
+  font-size: 14px !important;
+  font-weight: 400 !important;
+  color: var(--rx-ink) !important;
+}
+:not(#rx) .bg-modal [data-testid='new-dm-create-group-button'] .x-button-slot {
+  width: 32px !important;
+  justify-content: center !important;
+  color: var(--rx-ink-3) !important;
+}
+:not(#rx) .bg-modal [data-testid^='new-dm-user-suggestion'] {
+  gap: 10px !important;
+  padding: 6px 8px !important;
+  border-radius: 6px !important;
+}
+:not(#rx) .bg-modal [data-testid^='new-dm-user-suggestion']:hover {
+  background: var(--rx-hover-faint) !important;
+}
+:not(#rx) .bg-modal [data-testid^='new-dm-user-suggestion'] :is(img, .rounded-full:has(> img), .isolate:has(img)) {
+  width: 32px !important;
+  height: 32px !important;
+  min-width: 32px !important;
+  min-height: 0 !important;
+}
+:not(#rx) .bg-modal [data-testid^='new-dm-user-suggestion'] .text-body {
+  font-size: 14px !important;
+  line-height: 19px !important;
+}
+:not(#rx) .bg-modal [data-testid^='new-dm-user-suggestion'] .font-bold {
+  font-weight: 500 !important;
+}
+:not(#rx) .bg-modal [data-testid^='new-dm-user-suggestion'] .text-gray-700 {
+  font-size: 13px !important;
+  color: var(--rx-ink-3) !important;
+}
+/* "To:" is a label like any other: lowercase, gray, on the panel's edge. */
+:not(#rx) .bg-modal .start-3 > span.text-secondary {
+  display: block;
+  margin-inline-start: -12px;
+  font-size: 14px;
+  text-transform: var(--rx-case, lowercase);
+  color: var(--rx-ink-3) !important;
+}
+:not(#rx) .bg-modal div:has(> [data-testid='new-dm-suggestions-list']) input {
+  padding-inline-start: 28px !important;
+}
+/* The close mark's own right edge on the panel's edge, not its 36px box's. */
+:not(#rx) .bg-modal .sticky > button.size-9 {
+  margin-inline-end: -9px !important;
+}
+
+/* Links and @mentions inside a message: ink with an underline. (X colors
+ * them with its chat accent, which x–minimal sets to a dark gray for other
+ * uses: they were nearly invisible on a dark ground.) */
+:not(#rx) [data-testid^='message-text'] a,
+:not(#rx) [data-testid^='message-text'] a * ,
+:not(#rx) [data-dm-message-row] a[href]:not(:has(img)) {
+  color: var(--rx-ink) !important;
+  text-decoration: underline !important;
+  text-decoration-color: var(--rx-line-2) !important;
+  text-underline-offset: 3px;
+}
+
+/* ── The date that floats over a thread while you scroll ──
+ * Gone. Each day already has its own date line in the thread, so the
+ * floating copy only repeated it, and it overlapped messages on the way. */
+:not(#rx) [data-testid='dm-conversation-panel'] .pointer-events-none.absolute.inset-x-0.z-20.flex.justify-center {
+  display: none !important;
+}
+
+/* ── Photos and videos in a thread ──
+ * A little air above them (they sat tight under the sender's name and under
+ * the words before them), and the same 10px corner as media in posts. */
+:not(#rx) [data-testid^='message-'] .rounded-chat-bubble:has(> .contents > :is(img, video), > :is(img, video), video) {
+  margin-top: 6px;
+  border-radius: 10px !important;
+  overflow: hidden;
+}
+:not(#rx) [data-testid^='message-'] .rounded-chat-bubble :is(img.object-cover, video) {
+  border-radius: 10px !important;
+}
+
+/* ── Searching chats ──
+ * The two tabs are words on the page's left edge like every other tab bar
+ * (no stretched buttons, no thick underline), people are rows rather than a
+ * grid of big faces, and the empty state is two lines of text. */
+:not(#rx) [data-testid='dm-inbox-search-tabs'] > div {
+  border-bottom: 1px solid var(--rx-line) !important;
+  background: transparent !important;
+  padding-inline: 16px;
+}
+:not(#rx) [data-testid='dm-inbox-search-tabs'] [role='tablist'] {
+  gap: 24px;
+  cursor: default !important;
+}
+:not(#rx) [data-testid='dm-inbox-search-tabs'] [role='tab'] {
+  flex: none !important;
+  width: auto !important;
+  padding: 12px 0 !important;
+  font: 400 13.5px/20px var(--rx-sys) !important;
+  color: var(--rx-ink-3) !important;
+  text-transform: var(--rx-case, lowercase);
+}
+:not(#rx) [data-testid='dm-inbox-search-tabs'] [role='tab'] span {
+  font-weight: 400 !important;
+  color: inherit !important;
+}
+:not(#rx) [data-testid='dm-inbox-search-tabs'] [role='tab'][aria-selected='true'] {
+  color: var(--rx-ink) !important;
+  -webkit-text-stroke: 0.3px currentColor;
+}
+/* (The same stroke, unseen, on the other tabs: see the tabs note in classic.css.) */
+:not(#rx) [data-testid='dm-inbox-search-tabs'] [role='tab']:not([aria-selected='true']) {
+  -webkit-text-stroke: 0.3px transparent;
+}
+:not(#rx) [data-testid='dm-inbox-search-tabs'] [role='tablist'] > span[role='presentation'] {
+  display: none !important;
+}
+:not(#rx) [data-testid='dm-inbox-search-tabs'] ~ div .grid {
+  display: flex !important;
+  flex-direction: column;
+  gap: 0 !important;
+  padding: 6px 0 !important;
+}
+:not(#rx) [data-testid='dm-inbox-search-tabs'] ~ div .grid > a {
+  display: grid !important;
+  grid-template-columns: 32px auto minmax(0, 1fr);
+  align-items: center;
+  column-gap: 12px;
+  padding: 9px 16px !important;
+  border-radius: 0 !important;
+  text-align: start;
+}
+:not(#rx) [data-testid='dm-inbox-search-tabs'] ~ div .grid > a:hover {
+  background: var(--rx-hover-faint) !important;
+}
+:not(#rx) [data-testid='dm-inbox-search-tabs'] ~ div .grid > a > .size-14 {
+  width: 32px !important;
+  height: 32px !important;
+}
+:not(#rx) [data-testid='dm-inbox-search-tabs'] ~ div .grid > a > div:not(.size-14) {
+  margin: 0 !important;
+  justify-content: flex-start !important;
+  text-align: start !important;
+  font-size: 14px !important;
+  line-height: 20px !important;
+}
+:not(#rx) [data-testid='dm-inbox-search-tabs'] ~ div .grid > a > div:not(.size-14) > div {
+  font-size: 14px !important;
+  line-height: 20px !important;
+  -webkit-line-clamp: 1 !important;
+}
+:not(#rx) [data-testid='dm-inbox-search-tabs'] ~ div .grid > a > div:last-child {
+  color: var(--rx-ink-3) !important;
+  font-size: 13px !important;
+  margin-inline-start: -4px !important;
+}
+:not(#rx) [data-testid='dm-search-messages-empty'] {
+  justify-content: flex-start !important;
+  align-items: flex-start !important;
+  gap: 2px !important;
+  padding: 20px 16px;
+}
+:not(#rx) [data-testid='dm-search-messages-empty'] > div:first-child {
+  display: none !important;
+}
+:not(#rx) [data-testid='dm-search-messages-empty'] > div {
+  font: 400 13.5px/20px var(--rx-sys) !important;
+  color: var(--rx-ink-3) !important;
+  text-transform: var(--rx-case, lowercase);
+}
+:not(#rx) [data-testid='dm-search-messages-empty'] > div:nth-child(2) {
+  color: var(--rx-ink) !important;
+}
+
+/* The message box floats over the thread with nothing behind it, so the
+ * messages scrolling under it showed through the buttons and the field.
+ * It gets the page's color, with a short fade above it so lines of text
+ * go under it softly, not at a hard edge. */
+:not(#rx) [data-testid='dm-composer-container'] {
+  background: var(--rx-bg) !important;
+}
+:not(#rx) [data-testid='dm-composer-container']::before {
+  content: '';
+  position: absolute;
+  inset: -18px 0 auto 0;
+  height: 18px;
+  background: linear-gradient(to top, var(--rx-bg), transparent);
+  pointer-events: none;
+}
+
+/* ── Message requests ──
+ * The same page as the inbox: its title on the rail's first line in the
+ * inbox title's size, "other" as a word, and rows that keep their own air
+ * when a third line (followers, followed by) is added. */
+:not(#rx) [data-testid='dm-message-requests'] > div:first-child {
+  padding: 28px 16px 12px var(--rx-gutter) !important;
+  gap: 8px !important;
+}
+:not(#rx) [data-testid='dm-message-requests'] > div:first-child > .text-headline1 {
+  font-size: 15.5px !important;
+  line-height: 20px !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.012em;
+  text-transform: var(--rx-case, lowercase);
+  color: var(--rx-ink) !important;
+}
+:not(#rx) [data-testid='dm-message-requests-back'] {
+  margin-inline-start: -9px;
+  background: transparent !important;
+  color: var(--rx-ink-2) !important;
+}
+:not(#rx) [data-testid='dm-message-requests-back']:hover {
+  color: var(--rx-ink) !important;
+}
+:not(#rx) [data-testid='dm-message-requests-other-button'] {
+  height: auto !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+  font-size: 13px !important;
+  font-weight: 400 !important;
+  color: var(--rx-ink-2) !important;
+}
+:not(#rx) [data-testid='dm-message-requests-other-button']:hover {
+  color: var(--rx-ink) !important;
+}
+:not(#rx) [data-testid='dm-message-requests'] [data-inbox-row] {
+  background-color: transparent !important;
+}
+:not(#rx) [data-testid='dm-message-requests'] [data-inbox-row] > .flex-col {
+  padding-block: 11px;
+  gap: 2px !important;
+}
+/* The third line: who they are to you, small and gray, faces to match. */
+:not(#rx) [data-testid='dm-message-requests'] [data-inbox-row] > .flex-col > div ~ div ~ div,
+:not(#rx) [data-testid='dm-message-requests'] [data-inbox-row] > .flex-col > div ~ div ~ div :is(div, span) {
+  font-size: 12.5px !important;
+  line-height: 18px !important;
+  color: var(--rx-ink-3) !important;
+  text-transform: var(--rx-case, lowercase);
+}
+:not(#rx) [data-testid='dm-message-requests'] [data-inbox-row] > .flex-col > div ~ div ~ div {
+  margin-top: 2px;
+}
+:not(#rx) [data-testid='dm-message-requests'] [data-inbox-row] > .flex-col > div ~ div ~ div :is(img, div:has(> img)) {
+  width: 16px !important;
+  height: 16px !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+}
+/* Nothing here: one plain line, no badge. */
+:not(#rx) :is([data-testid='dm-message-requests-empty'], [data-testid='dm-message-requests-info-sheet']) .size-20 {
+  display: none !important;
+}
+:not(#rx) [data-testid='dm-message-requests-empty'] .text-headline2 {
+  font-size: 15px !important;
+  line-height: 20px !important;
+  font-weight: 600 !important;
+  text-transform: var(--rx-case, lowercase);
+}
+:not(#rx) [data-testid='dm-message-requests-empty'] .text-body {
+  font-size: 13.5px !important;
+  line-height: 19px !important;
+  color: var(--rx-ink-2) !important;
+  text-transform: var(--rx-case, lowercase);
+}
+
+:not(#rx) [data-inbox-row] > div:first-child :is(.size-12, .min-w-12) > :is(svg, img, div) {
+  max-width: 100%;
+  max-height: 100%;
+}
+
+/* ── From a capture of a real inbox (2026-11-15) ──
+ * Grok Bot's face is a drawn mark inside span.size-12, not a photo: the
+ * spans and the drawing inside take the 32px box. */
+:not(#rx) [data-inbox-row] > div:first-child .size-12 :is(span, svg) {
+  max-width: 100% !important;
+  max-height: 100% !important;
+}
+:not(#rx) [data-inbox-row] > div:first-child span.size-12 svg {
+  width: 100% !important;
+  height: 100% !important;
+}
+/* Request rows set the name in bold; the inbox's weight is used. */
+:not(#rx) [data-inbox-row] .text-body.font-bold {
+  font-size: 14px !important;
+  line-height: 19px !important;
+  font-weight: 500 !important;
+}
+:not(#rx) [data-inbox-row] .text-subtext1.text-gray-700 {
+  font-size: 12.5px !important;
+  line-height: 18px !important;
+  color: var(--rx-ink-3) !important;
+  text-transform: var(--rx-case, lowercase);
+}
+
+/* A request's thread: the unloaded attachment is a hairline chip, and
+ * the question at the bottom is one gray line over two small buttons
+ * (delete as a hairline, accept filled), not two words a column apart. */
+:not(#rx) [data-dm-message-row] .rounded-lg.border:has(> svg[data-icon='icon-attachment']) {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 11px !important;
+  border: 1px solid var(--rx-line-2) !important;
+  border-radius: 8px !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+:not(#rx) [data-dm-message-row] .rounded-lg.border:has(> svg[data-icon='icon-attachment']) > svg {
+  width: 15px !important;
+  height: 15px !important;
+  color: var(--rx-ink-3) !important;
+}
+:not(#rx) [data-dm-message-row] .rounded-lg.border:has(> svg[data-icon='icon-attachment']) > .text-body {
+  font-size: 13.5px !important;
+  line-height: 18px !important;
+  font-weight: 400 !important;
+  color: var(--rx-ink-2) !important;
+  text-transform: var(--rx-case, lowercase);
+}
+:not(#rx) [data-testid='dm-message-request-prompt'] {
+  gap: 10px !important;
+  padding-bottom: 4px;
+}
+:not(#rx) [data-testid='dm-message-request-description'] {
+  font-size: 13px !important;
+  line-height: 18px !important;
+  color: var(--rx-ink-3) !important;
+  text-transform: var(--rx-case, lowercase);
+}
+:not(#rx) [data-testid='dm-message-request-profile-link'] {
+  font-size: 13px !important;
+  font-weight: 400 !important;
+  color: var(--rx-ink) !important;
+  text-transform: none;
+}
+:not(#rx) [data-testid='dm-message-request-prompt'] > div:last-child {
+  width: auto !important;
+  justify-content: center;
+  gap: 8px !important;
+}
+:not(#rx) [data-testid='dm-message-request-prompt'] .x-button {
+  flex: 0 0 auto !important;
+  width: auto !important;
+  min-width: 96px;
+  height: 30px !important;
+  padding: 0 14px !important;
+  border: 1px solid var(--rx-line-2) !important;
+  border-radius: 6px !important;
+  background: transparent !important;
+  color: var(--rx-ink) !important;
+  font-size: 13px !important;
+  font-weight: 400 !important;
+}
+:not(#rx) [data-testid='dm-message-request-prompt'] .x-button:hover {
+  border-color: var(--rx-ink-3) !important;
+}
+:not(#rx) [data-testid='dm-message-request-prompt'] .x-button.bg-btn-primary {
+  border-color: var(--rx-ink) !important;
+  background: var(--rx-ink) !important;
+  color: var(--rx-bg) !important;
+  font-weight: 500 !important;
+}
+
+/* "Other" requests: the notice is a gray line on the gutter, not a slab. */
+:not(#rx) [data-testid='dm-message-requests-other-disclaimer'] {
+  margin: 0 0 6px !important;
+  padding: 0 16px 0 var(--rx-gutter) !important;
+  background: transparent !important;
+}
+:not(#rx) [data-testid='dm-message-requests-other-disclaimer'] > div {
+  font-size: 12.5px !important;
+  line-height: 18px !important;
+  text-align: start !important;
+  color: var(--rx-ink-3) !important;
+  text-transform: var(--rx-case, lowercase);
+}
+
+/* ── "… is typing" ──
+ * X floats a little pill over the composer's top edge: a 16px face, the
+ * name, and "is typing" in a moving gradient that leaves half the words
+ * dark at any moment. It hung 24px in, on no edge at all, and over the
+ * last message. Now it is one small gray line in the composer's own top
+ * padding, on the text edge the messages use, with no face and no shimmer. */
+:not(#rx) [data-testid='dm-composer-container'] > div > .pointer-events-none.absolute.-top-3 {
+  top: 0 !important;
+  right: 16px !important;
+  margin: 0 !important;
+  height: 16px;
+  align-items: center !important;
+}
+:host([data-rx-chat='stacked']) [data-testid='dm-composer-container']:not(#rx) > div > .pointer-events-none.absolute.-top-3 {
+  left: 60px !important;
+}
+:not(#rx) [data-testid='dm-composer-container'] > div > .pointer-events-none.-top-3 > .rounded-full {
+  gap: 0 !important;
+  padding: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+}
+:not(#rx) [data-testid='dm-composer-container'] > div > .pointer-events-none.-top-3 > .rounded-full > .shrink-0 {
+  display: none !important;
+}
+:not(#rx) [data-testid='dm-composer-container'] > div > .pointer-events-none.-top-3 span {
+  font-size: 11px !important;
+  line-height: 15px !important;
+  color: var(--rx-ink-3) !important;
+  -webkit-text-fill-color: currentColor !important;
+  background: none !important;
+  animation: none !important;
+}

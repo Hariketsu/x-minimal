@@ -1,0 +1,632 @@
+/* The new (Tailwind) X only. Loaded only when that app is detected, so
+ * none of these rules are ever checked on classic. */
+
+html[data-rx-app='next']:not([data-rx-route='chat']) main ~ aside,
+html[data-rx-app='next'] main > aside.fixed {
+  display: none !important;
+}
+
+html[data-rx-app='next']:not([data-rx-route='chat']) [data-rx-wrap] {
+  width: 100% !important;
+  grid-template-columns: minmax(0, 1fr) !important;
+}
+
+html[data-rx-app='next']:not([data-rx-route='chat']) main {
+  max-width: 640px !important;
+  border-inline: 0 !important;
+  padding-bottom: 30vh;
+}
+
+html[data-rx-app='next'] main [role='tablist'] {
+  justify-content: flex-start !important;
+  gap: 24px;
+  padding-inline: var(--rx-row-px);
+}
+
+html[data-rx-app='next'] main [role='tablist'] > [role='tab'] {
+  flex: none !important;
+  padding-block: 15px !important;
+  padding-inline: 0 !important;
+  font-family: var(--rx-sys) !important;
+  font-size: var(--rx-meta) !important;
+  text-transform: var(--rx-case, lowercase);
+  color: var(--rx-ink-3) !important;
+  transition: color var(--rx-fast) var(--rx-ease);
+}
+
+html[data-rx-app='next'] main [role='tablist'] > [role='tab'] * {
+  font-weight: 400 !important;
+}
+
+html[data-rx-app='next'] main [role='tablist'] > [role='tab'],
+html[data-rx-app='next'] main [role='tablist'] > [role='tab'] * {
+  background-color: transparent !important;
+}
+
+html[data-rx-app='next'] main [role='tablist'] > [role='tab']:hover,
+html[data-rx-app='next'] main [role='tablist'] > [role='tab'][aria-selected='true'] {
+  color: var(--rx-ink) !important;
+}
+
+html[data-rx-app='next'] main [role='tablist'] > [role='tab'][aria-selected='true'] * {
+  font-weight: 500 !important;
+}
+
+html[data-rx-app='next'] main [role='tablist'] > [role='presentation'] {
+  height: 1px !important;
+  border-radius: 0 !important;
+  background: var(--rx-ink) !important;
+}
+
+html[data-rx-app='next'] :is(button, a)[data-slot='xds-button']:not([aria-label]),
+html[data-rx-app='next'] a.x-button:not([aria-label]) {
+  border-radius: 4px !important;
+  font-weight: 500;
+  letter-spacing: -0.003em;
+}
+
+html[data-rx-app='next'] [data-navigation-stop].border-b {
+  border-bottom-color: transparent !important;
+  position: relative;
+}
+
+html[data-rx-app='next'] [data-navigation-stop].border-b::after {
+  content: '';
+  position: absolute;
+  left: calc(var(--rx-row-px) + 40px);
+  right: var(--rx-row-px);
+  bottom: 0;
+  height: 1px;
+  background: var(--rx-line);
+  pointer-events: none;
+}
+
+html[data-rx-app='next'][data-rx-avatars='off'] [data-navigation-stop].border-b::after {
+  left: var(--rx-row-px);
+}
+
+html[data-rx-app='next'] article[data-rx-pinned] > .text-subtext2.text-secondary:first-child span:last-child::before {
+  content: '';
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--rx-accent);
+  margin-inline-end: 7px;
+  vertical-align: 2px;
+}
+
+html[data-rx-app='next'] article[data-rx-pinned] > .text-subtext2.text-secondary:first-child {
+  text-transform: var(--rx-case, lowercase);
+  color: var(--rx-ink-2) !important;
+}
+
+html[data-rx-app='next'] [role='group']:has(> [data-engagement-action]) {
+  width: 100% !important;
+}
+
+html[data-rx-app='next'] [role='group']:has(> [data-engagement-action]) > .flex.shrink-0 {
+  margin-inline-start: auto !important;
+}
+
+html[data-rx-app='next'][data-rx-route='home'][data-rx-hometabs='hide'] main div:has(> [role='tablist'] [data-pinned-timeline]) {
+  display: none !important;
+}
+
+html[data-rx-app='next'][data-rx-route='status'] main .sticky h2.text-headline2 {
+  font-size: 14px !important;
+  font-weight: 500 !important;
+  letter-spacing: 0;
+  color: var(--rx-ink-2) !important;
+  text-transform: var(--rx-case, lowercase);
+}
+
+html[data-rx-app='next'] main .sticky :has(> button[aria-label='Back']) + div {
+  align-items: flex-start !important;
+  text-align: start !important;
+}
+
+html[data-rx-app='next'] main [role='tablist'] > [role='presentation'] {
+  display: none !important;
+}
+
+html[data-rx-app='next'][data-rx-route='home'][data-rx-hometabs='hide'] main {
+  padding-top: 40px !important;
+}
+
+
+/* ── Moved from base.css: rules that only match the new app (Tailwind
+ * classes, its data attributes). Classic never loads this sheet, so it
+ * never tests them. ── */
+main [class*='bg-primary/80'] {
+  background: var(--rx-glass) !important;
+  backdrop-filter: var(--rx-glass-filter);
+  -webkit-backdrop-filter: var(--rx-glass-filter);
+}
+main .sticky :is(h2.text-headline2, .text-headline2.font-extrabold) {
+  font-family: var(--rx-sans) !important;
+  font-weight: 600 !important;
+  font-size: 18px !important;
+  line-height: 24px !important;
+  letter-spacing: -0.018em;
+}
+html[data-rx-app='next'] :is(
+    button:has(svg[data-icon^='icon-logo-grok']),
+    a:has(svg[data-icon^='icon-logo-grok']),
+    li:has([data-who-to-follow]),
+    li:has([data-ad-disclosure]),
+    button:has(svg:is([data-icon^='icon-xmoney'], [data-icon^='icon-payments'], [data-icon^='icon-money'])),
+    div.fixed.bottom-0:has(> button.shadow-popup)
+  ) {
+  display: none !important;
+}
+article .w-10.shrink-0:has([data-post-avatar]) {
+  width: 32px !important;
+}
+article [data-post-avatar] .x-avatar {
+  width: 32px !important;
+  height: 32px !important;
+}
+article [data-post-avatar] img {
+  transition: filter var(--rx-slow) var(--rx-ease);
+}
+html[data-rx-avatars='mono'] article [data-post-avatar] img {
+  filter: grayscale(1) contrast(1.04);
+}
+html[data-rx-avatars='mono'] article:hover [data-post-avatar] img {
+  filter: none;
+}
+html[data-rx-avatars='off'] article .w-10.shrink-0:has([data-post-avatar]) {
+  display: none !important;
+}
+article :is(.x-middot-group, [id^='base-ui']) .font-bold.text-primary {
+  font-weight: 560 !important;
+  letter-spacing: -0.006em;
+}
+article .x-middot-group,
+article .x-middot-group :is(div, span) {
+  align-items: baseline !important;
+}
+article .x-middot-group :is(.text-secondary, a[href*='/status/']) {
+  line-height: 20px !important;
+}
+article .x-middot-group > :not(:first-child)::before {
+  color: var(--rx-ink-3);
+  padding-inline: 6px;
+}
+article .x-middot-group,
+article .x-middot-group .text-secondary,
+article .x-middot-group a[href*='/status/'] {
+  color: var(--rx-ink-3) !important;
+}
+article[data-rx-op] .x-middot-group > :first-child::after {
+  content: 'op';
+  align-self: center;
+  margin-inline-start: 7px;
+  padding: 2px 5px 1px;
+  border-radius: 3px;
+  background: var(--rx-ink);
+  color: var(--rx-bg);
+  font: 600 9.5px/12px var(--rx-sys);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+article > .text-subtext2.text-secondary:first-child {
+  font-family: var(--rx-sys) !important;
+  font-size: var(--rx-meta) !important;
+  font-weight: 400 !important;
+  color: var(--rx-ink-3) !important;
+  margin-bottom: 3px;
+}
+article > .text-subtext2.text-secondary:first-child svg {
+  display: none;
+}
+article > .text-subtext2.text-secondary:first-child > span:first-child {
+  width: 32px !important;
+}
+html[data-rx-avatars='off'] article > .text-subtext2.text-secondary:first-child > span:first-child {
+  display: none;
+}
+article [dir='auto'].whitespace-pre-wrap {
+  font-family: var(--rx-read);
+  font-size: var(--rx-read-size) !important;
+  line-height: var(--rx-read-lh) !important;
+  letter-spacing: var(--rx-read-track);
+  color: var(--rx-ink);
+  margin-top: 2px;
+}
+article :is(.rounded-md, .rounded-lg, .rounded-xl, .rounded-2xl) {
+  border-radius: 10px !important;
+}
+article button[aria-label='More'][data-slot='xds-menu-trigger'] {
+  opacity: 0;
+  transition: opacity var(--rx-fast) var(--rx-ease);
+}
+article:hover button[aria-label='More'][data-slot='xds-menu-trigger'],
+article button[aria-label='More'][data-slot='xds-menu-trigger']:focus-visible,
+article button[aria-label='More'][data-slot='xds-menu-trigger'][aria-expanded='true'] {
+  opacity: 1;
+}
+[role='group']:has(> [data-engagement-action]) {
+  justify-content: flex-start !important;
+  gap: 22px;
+  width: auto !important;
+  margin: 12px 0 0 !important;
+  height: auto !important;
+  min-height: 0 !important;
+}
+[role='group']:has(> [data-engagement-action]) > *,
+[role='group']:has(> [data-engagement-action]) > * > * {
+  flex: none !important;
+  min-width: 0;
+}
+[role='group']:has(> [data-engagement-action]) > .flex.shrink-0 {
+  gap: 22px;
+}
+[data-engagement-action='reply'] { --rx-label: 'reply'; }
+[data-engagement-action='retweet'] { --rx-label: 'repost'; }
+[data-engagement-action='retweet'] [aria-pressed='true'] { --rx-label: 'reposted'; }
+[data-engagement-action='like'] { --rx-label: 'like'; }
+[data-engagement-action='like'] [aria-pressed='true'] { --rx-label: 'liked'; }
+[data-engagement-action='bookmark'] { --rx-label: 'save'; }
+[data-engagement-action='bookmark'] [aria-pressed='true'] { --rx-label: 'saved'; }
+[data-engagement-action='share'] { --rx-label: 'share'; }
+html[data-rx-keep] [data-engagement-action='bookmark'] { --rx-label: 'keep'; }
+html[data-rx-keep] [data-engagement-action='bookmark'] [aria-pressed='true'] { --rx-label: 'kept'; }
+.x-engagement-button {
+  color: var(--rx-ink-3) !important;
+  border-radius: 3px;
+  transition: color var(--rx-fast) var(--rx-ease);
+}
+article:hover .x-engagement-button {
+  color: var(--rx-ink-2) !important;
+}
+article .x-engagement-button:hover,
+article .x-engagement-button[aria-pressed='true'],
+article .x-engagement-button[aria-expanded='true'] {
+  color: var(--rx-ink) !important;
+}
+.x-engagement-pill {
+  height: auto !important;
+  padding: 0 !important;
+  font-family: var(--rx-sys);
+  font-size: var(--rx-meta);
+  line-height: 18px;
+  letter-spacing: 0;
+  isolation: auto;
+}
+.x-engagement-pill > svg {
+  display: none !important;
+}
+.x-engagement-pill::before {
+  content: var(--rx-label) !important;
+  position: static !important;
+  inset: auto !important;
+  opacity: 1 !important;
+  scale: none !important;
+  background: none !important;
+  z-index: auto !important;
+  border-radius: 0 !important;
+  transition: none !important;
+}
+[aria-pressed='true'] > .x-engagement-pill::after,
+[aria-pressed='true'] .x-engagement-pill::after {
+  content: '';
+  order: -1;
+  width: 5px;
+  height: 5px;
+  margin-inline-end: 6px;
+  border-radius: 50%;
+  background: var(--rx-accent);
+}
+[data-engagement-action='retweet'] [aria-pressed='true'] .x-engagement-pill::after,
+html:not([data-rx-keep]) [data-engagement-action='bookmark'] [aria-pressed='true'] .x-engagement-pill::after {
+  background: var(--rx-ink);
+}
+.x-engagement-pill .tabular-nums {
+  padding-inline-start: 5px !important;
+  font-size: inherit !important;
+  color: inherit !important;
+}
+.x-engagement-pill > span {
+  transition: max-width var(--rx-slow) var(--rx-ease), opacity var(--rx-slow) var(--rx-ease);
+  max-width: 8ch;
+}
+html[data-rx-counts='off'] article:not([data-rx-focal]) .x-engagement-pill > span {
+  display: none !important;
+}
+html[data-rx-counts='hover'] article:not([data-rx-focal]) .x-engagement-pill > span {
+  max-width: 0;
+  opacity: 0 !important;
+}
+html[data-rx-counts='hover'] article:not([data-rx-focal]):hover .x-engagement-pill > span {
+  max-width: 8ch;
+  opacity: 1 !important;
+}
+[data-rx-focal] [dir='auto'].whitespace-pre-wrap {
+  font-family: var(--rx-read);
+  font-size: 17px !important;
+  line-height: 26px !important;
+  letter-spacing: -0.008em;
+  margin-top: 8px;
+}
+html[data-rx-face='mono'] [data-rx-focal] [dir='auto'].whitespace-pre-wrap {
+  font-family: var(--rx-mono);
+  font-size: 18px !important;
+  line-height: 29px !important;
+}
+[data-rx-focal] .font-bold.text-primary {
+  font-weight: 560 !important;
+}
+[data-rx-focal] .text-secondary:has(a[href*='/status/']) {
+  color: var(--rx-ink-3) !important;
+  margin-top: 4px;
+}
+[data-rx-focal] .text-secondary:has(a[href*='/status/']) * {
+  font-size: inherit !important;
+}
+[data-rx-focal] [role='group']:has(> [data-engagement-action]) {
+  margin-top: 4px !important;
+  padding: 14px 0 2px;
+  border-top: 1px solid var(--rx-line);
+}
+[data-rx-focal] .x-engagement-pill {
+  flex-direction: row-reverse;
+  font-size: 12px;
+}
+[data-rx-focal] .x-engagement-button {
+  color: var(--rx-ink-2) !important;
+}
+[data-rx-focal] .x-engagement-pill .tabular-nums {
+  padding-inline: 0 6px !important;
+  color: var(--rx-ink) !important;
+}
+[data-rx-focal] [data-engagement-action='reply'] { --rx-label: 'replies'; }
+[data-rx-focal] [data-engagement-action='retweet'] { --rx-label: 'reposts'; }
+[data-rx-focal] [data-engagement-action='like'] { --rx-label: 'likes'; }
+[data-rx-focal] [data-engagement-action='bookmark'] { --rx-label: 'saves'; }
+html[data-rx-keep] [data-rx-focal] [data-engagement-action='bookmark'] { --rx-label: 'keeps'; }
+main h1.text-headline1 {
+  font-family: var(--rx-sans) !important;
+  font-weight: 650 !important;
+  font-size: 30px !important;
+  line-height: 36px !important;
+  letter-spacing: -0.03em;
+}
+main div:has(> span > h1.text-headline1) {
+  margin-top: 6px;
+  gap: 4px;
+}
+main div:has(> div > svg[data-icon='icon-calendar']) {
+  column-gap: 0 !important;
+  color: var(--rx-ink-2);
+}
+main div:has(> div > svg[data-icon='icon-calendar']) svg {
+  display: none !important;
+}
+main div:has(> div > svg[data-icon='icon-calendar']) * {
+  font-size: inherit !important;
+}
+main div:has(> div > svg[data-icon='icon-calendar']) > :not(:first-child)::before {
+  content: '·';
+  padding-inline: 9px;
+  color: var(--rx-ink-3);
+}
+main [class*='[--profile-avatar-size:'] {
+  --profile-avatar-size: 104px !important;
+  padding-inline: var(--rx-row-px) !important;
+}
+main [class*='[--profile-avatar-size:'] .x-avatar {
+  border-width: 3px !important;
+}
+main [class*='[--profile-avatar-size:'] :is(button, a)[aria-label]:not([aria-label^='Opens']):not([aria-label^='Verified']):has(svg) {
+  width: 32px !important;
+  height: 32px !important;
+  min-width: 32px !important;
+  border-radius: 4px !important;
+  border-color: var(--rx-line-2) !important;
+}
+main [class*='[--profile-avatar-size:'] :is(button, a)[aria-label]:not([aria-label^='Opens']):not([aria-label^='Verified']):has(svg) svg {
+  width: 15px !important;
+  height: 15px !important;
+}
+main [class*='[--profile-avatar-size:'] [data-slot='xds-button']:not([aria-label]) {
+  height: 32px !important;
+  padding-inline: 16px !important;
+  font-size: 13px !important;
+}
+[data-rx-pill],
+[data-rx-pill] * {
+  font-family: var(--rx-sys) !important;
+  font-size: var(--rx-meta) !important;
+  font-weight: 400 !important;
+  color: var(--rx-ink-2) !important;
+  text-transform: var(--rx-case, lowercase);
+}
+[data-rx-pill]:hover,
+[data-rx-pill]:hover * {
+  color: var(--rx-ink) !important;
+}
+html[data-rx-route='profile'] main .flex.gap-2.px-4:has([data-slot='xds-button']) {
+  justify-content: flex-start;
+  gap: 8px;
+  padding-inline: var(--rx-row-px) !important;
+  margin-top: 2px;
+}
+html[data-rx-route='profile'] main .flex.gap-2.px-4:has([data-slot='xds-button']) > .min-w-0.flex-1 {
+  flex: none !important;
+}
+html[data-rx-route='profile'] main .flex.gap-2.px-4 [data-slot='xds-button'] {
+  height: 32px !important;
+  padding-inline: 16px !important;
+  font-size: 13px !important;
+}
+html[data-rx-route='notifications'] main section .x-avatar {
+  width: 26px !important;
+  height: 26px !important;
+}
+html[data-rx-route='notifications'][data-rx-avatars='mono'] main section .x-avatar img {
+  filter: grayscale(1) contrast(1.04);
+}
+html[data-rx-route='notifications'] main section svg[data-icon] {
+  transform: scale(0.8);
+}
+[aria-pressed='true'] .x-engagement-pill::after {
+  animation: rx-pop 0.34s var(--rx-ease);
+}
+.x-engagement-pill .tabular-nums {
+  padding-inline-start: 4px !important;
+}
+[data-rx-focal] .x-engagement-pill .tabular-nums {
+  padding-inline: 0 5px !important;
+}
+html[data-rx-app='next'] article[data-rx-pinned] > .text-subtext2.text-secondary:first-child {
+  display: none !important;
+}
+[data-rx-focal] a[href*='/status/'] > .font-bold.text-primary {
+  font-family: var(--rx-sys) !important;
+  font-size: var(--rx-meta) !important;
+  font-weight: 500 !important;
+}
+[data-rx-focal] a[href*='/status/'] > .font-normal.text-secondary {
+  font-family: var(--rx-sys) !important;
+  font-size: var(--rx-meta) !important;
+  text-transform: var(--rx-case, lowercase);
+  color: var(--rx-ink-3) !important;
+}
+main [class*='bg-primary/80'] {
+  background: var(--rx-bg) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+/* ── Brought in line with the classic sheet (2026-11) ── */
+/* Badges: X draws them from a colored symbol, so "ink" is that symbol with
+ * its color taken out; "blue" leaves it as drawn. */
+html[data-rx-badges='ink'] svg[aria-label='Verified account'].shrink-0 {
+  filter: grayscale(1) brightness(1.35);
+}
+html[data-rx-badges='ink'][data-theme='light'] svg[aria-label='Verified account'].shrink-0 {
+  filter: grayscale(1) brightness(0.45);
+}
+/* Interface labels in lowercase (tune → letter case): buttons, counts, the facts line. */
+main .x-button > span,
+main .text-subtext1.text-secondary,
+main div.flex.items-center.gap-1:has(> svg[data-icon]) {
+  text-transform: var(--rx-case, lowercase);
+}
+main .x-button {
+  border-radius: 6px !important;
+}
+
+/* ── Quoted posts: the ledger card, as on the classic app ──
+ * X nests the quoted post as an article inside a bordered box. The box
+ * becomes a hairline card with a 16px face and 14px ink text; media is
+ * capped so a quote stays shorter than the post quoting it. */
+article [data-navigation-stop]:has(> article) {
+  padding: 10px 12px 11px !important;
+  border: 1px solid var(--rx-line) !important;
+  border-radius: 8px !important;
+  background: transparent !important;
+}
+article [data-navigation-stop]:has(> article):hover {
+  border-color: var(--rx-line-2) !important;
+}
+article article > div.p-3 {
+  padding: 0 !important;
+}
+article article .x-link:has(img) {
+  width: 16px !important;
+  height: 16px !important;
+}
+article article .x-link:has(img) img,
+article article .x-link:has(img) > * {
+  width: 16px !important;
+  height: 16px !important;
+}
+article article .text-body.text-primary {
+  font-size: 14px !important;
+  line-height: 21px !important;
+}
+article article > div.mx-auto.overflow-hidden {
+  margin-top: 8px !important;
+  max-height: 200px;
+  border-radius: 6px !important;
+}
+/* The OP tag belongs to the post's own author line, not to a post it quotes. */
+article[data-rx-op] article .x-middot-group > :first-child::after {
+  content: none !important;
+}
+/* One baseline for name, handle and date in a quote's header: X gives the
+ * name a taller line than the rest and centers the group, so the name sat
+ * lower than the handle beside it. */
+article article .x-middot-group,
+article article .x-middot-group > div {
+  align-items: baseline !important;
+}
+article article .x-middot-group :is(a, span, div) {
+  line-height: 20px !important;
+}
+article article .x-middot-group svg {
+  align-self: center;
+}
+/* Name, handle and date at one size in a quote's header. A 14px semibold name
+ * beside a 13px handle shares its baseline but reads as sitting lower; at one
+ * size, told apart by ink and weight only, the line reads level. */
+article article .x-middot-group :is(a, span, div) {
+  font-size: 13px !important;
+}
+article article .x-middot-group > div:first-child :is(a, span, div):not(.text-secondary):not(.text-secondary *) {
+  font-weight: 470 !important;
+}
+article article .x-middot-group svg[aria-label='Verified account'] {
+  width: 12px !important;
+  height: 12px !important;
+  align-self: center;
+  transform: translateY(0.5px);
+}
+article article .flex-col.gap-1 > .flex.items-center.gap-1:first-child :is(a, span, div) {
+  font-size: 13px !important;
+  line-height: 20px !important;
+}
+article article .flex-col.gap-1 > .flex.items-center.gap-1:first-child :is(a, span, div):not(.text-secondary):not(.text-secondary *):not(.x-middot-group *) {
+  font-weight: 470 !important;
+}
+article article .flex-col.gap-1 > .flex.items-center.gap-1:first-child {
+  align-items: baseline !important;
+}
+article article .flex-col.gap-1 > .flex.items-center.gap-1:first-child > .x-link:has(img) {
+  align-self: center;
+}
+/* An opened post's date line (time · date · views): every piece at one size. */
+article[data-rx-focal] [data-rx-meta-row] > div :is(span, a, div, time) {
+  font-size: 14px !important;
+  line-height: 20px !important;
+}
+article [data-rx-meta-row] > div:has(> a) > span {
+  font-size: 14px !important;
+  line-height: 20px !important;
+}
+
+/* The check sits on the middle of the name's line, not hung from its top. */
+html:not(#rx) article .x-middot-group span[aria-label='Verified account'] {
+  align-self: center !important;
+}
+/* "share" is a flex button among inline ones and landed 1px above them. */
+html:not(#rx) article button[data-engagement-action='share'].x-engagement-button {
+  position: relative;
+  top: 1px;
+}
+html:not(#rx) article .x-middot-group span.shrink-0 > div.shrink-0 {
+  align-self: center !important;
+}
+/* The word and its count share one baseline: X centers two boxes of
+ * different line heights, which dropped the number half a pixel and more. */
+html:not(#rx) article .x-engagement-pill {
+  align-items: baseline !important;
+}
+html:not(#rx) article .x-engagement-pill :is(span, .x-animated-count-visual) {
+  line-height: 18px !important;
+  height: auto !important;
+  font-size: 13px !important;
+}

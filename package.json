@@ -1,0 +1,31 @@
+{
+  "name": "x-minimal",
+  "description": "A quiet theme for x.com in Chrome: one column, one gutter, and words instead of icons.",
+  "private": true,
+  "version": "1.0.0",
+  "author": "Cody Collier (https://x.com/codycollier)",
+  "homepage": "https://github.com/os6/x-minimal",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/os6/x-minimal.git"
+  },
+  "bugs": "https://github.com/os6/x-minimal/issues",
+  "type": "module",
+  "scripts": {
+    "dev": "wxt",
+    "build": "wxt build",
+    "zip": "wxt zip",
+    "check": "tsc --noEmit && bun tests/siblint.ts",
+    "postinstall": "wxt prepare",
+    "audit": "X_MINIMAL_E2E=1 wxt build && bun tests/audit.ts",
+    "gallery": "bun scripts/gallery.ts"
+  },
+  "devDependencies": {
+    "@types/node": "22",
+    "playwright": "1.64.1",
+    "sharp": "^0.35.5",
+    "typescript": "5.9.3",
+    "wxt": "0.21.4"
+  },
+  "license": "GPL-3.0-only"
+}

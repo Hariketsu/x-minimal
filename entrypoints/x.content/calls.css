@@ -1,0 +1,61 @@
+/* X Calls (/i/calls): like chat, a separate app mounted in a shadow root
+ * (data-testid="xcallsRemoteHost"), drawn with X's newer design system. The
+ * color tokens are mapped by the loader; this sheet brings the type and the
+ * shapes into line: lowercase 6px buttons, the page-title size, a hairline
+ * card in place of the filled one. */
+[data-xcalls-root]:not(#rx) {
+  font-family: var(--rx-sys) !important;
+  background: var(--rx-bg) !important;
+}
+:not(#rx) .x-button {
+  border-radius: 6px !important;
+  box-shadow: none !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  text-transform: var(--rx-case, lowercase);
+  transition: none !important;
+}
+:not(#rx) .x-button.h-9 {
+  height: 30px !important;
+  min-height: 0 !important;
+}
+:not(#rx) .x-button.h-9.px-4,
+:not(#rx) .x-button.h-9:has(> span.min-w-0) {
+  padding-inline: 12px !important;
+}
+:not(#rx) header {
+  background: var(--rx-bg) !important;
+  border-color: var(--rx-line) !important;
+  backdrop-filter: none !important;
+}
+:not(#rx) :is(.text-headline1, .text-headline2) {
+  font-size: 15.5px !important;
+  line-height: 20px !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.012em;
+  text-transform: var(--rx-case, lowercase);
+}
+:not(#rx) .font-bold {
+  font-weight: 600 !important;
+}
+:not(#rx) main .rounded-lg[class*='bg-secondary'] {
+  border: 1px solid var(--rx-line) !important;
+  border-radius: 8px !important;
+  background: transparent !important;
+}
+:not(#rx) main .rounded-lg[class*='bg-secondary'] .rounded-full.bg-secondary {
+  background: transparent !important;
+}
+:not(#rx) main .rounded-lg[class*='bg-secondary'] :is(.text-secondary, p) {
+  color: var(--rx-ink-3) !important;
+}
+/* The title on the line every other page's title is on, and the page on the
+ * column's own left edge. */
+:not(#rx) header > div {
+  height: 73px !important;
+  padding: 20px 16px 0 var(--rx-gutter) !important;
+}
+:not(#rx) main {
+  padding-inline: var(--rx-gutter) !important;
+  padding-top: 16px !important;
+}

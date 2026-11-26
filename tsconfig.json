@@ -1,0 +1,5 @@
+{
+  "extends": "./.wxt/tsconfig.json",
+  "compilerOptions": { "strict": true, "noUnusedLocals": true },
+  "exclude": ["**/node_modules", ".output", ".output-e2e", "tests", "scripts"]
+}

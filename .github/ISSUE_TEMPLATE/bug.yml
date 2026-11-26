@@ -1,0 +1,54 @@
+name: Something looks wrong
+description: A page, menu or popup that X–Minimal draws badly, or where stock X shows through.
+title: "[page] "
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        The quickest way to fill this in: on the page that looks wrong, press ⌘K (Ctrl+K) and choose **report a problem**, or **report a popup** for a menu or hover card. X–Minimal copies an outline of the page with names, text and links removed, and opens this form with the page, version and browser filled in.
+  - type: textarea
+    id: what
+    attributes:
+      label: What looks wrong?
+      description: What you see, and what you expected to see.
+    validations:
+      required: true
+  - type: dropdown
+    id: stock
+    attributes:
+      label: Does it happen with X–Minimal turned off?
+      description: Press ⌥⇧R (Alt+Shift+R) or click the toolbar icon to turn it off, look again, then turn it back on. If stock X does it too, the bug is X's.
+      options:
+        - "No, only with X–Minimal on"
+        - "Yes, stock X does it too"
+        - "I didn't check"
+    validations:
+      required: true
+  - type: textarea
+    id: screenshot
+    attributes:
+      label: Screenshot
+      description: Paste or drag one in. Crop out anything you'd rather not share; the outline below already leaves names and text out.
+  - type: textarea
+    id: outline
+    attributes:
+      label: Page outline
+      description: '"report a problem" put it on your clipboard. Click in the box and paste (⌘V or Ctrl+V).'
+      render: text
+  - type: input
+    id: page
+    attributes:
+      label: Page
+      placeholder: home, a profile, a post, chat, settings…
+  - type: input
+    id: version
+    attributes:
+      label: X–Minimal version
+      description: Shown at the bottom of tune (click tune in the rail, or the small mark at the bottom of the ⌘K palette).
+      placeholder: "1.0.0"
+  - type: input
+    id: browser
+    attributes:
+      label: Browser
+      placeholder: Chrome 142 on macOS
