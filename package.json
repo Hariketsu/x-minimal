@@ -2,7 +2,7 @@
   "name": "x-minimal",
   "description": "A quiet theme for x.com in Chrome: one column, one gutter, and words instead of icons.",
   "private": true,
-  "version": "1.0.0",
+  "version": "1.0.1",
   "author": "Cody Collier (https://x.com/codycollier)",
   "homepage": "https://github.com/os6/x-minimal",
   "repository": {

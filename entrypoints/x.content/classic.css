@@ -1917,10 +1917,33 @@ html:not(#rx) article [data-rx-meta] a * {
   color: var(--rx-ink-2) !important;
 }
 
-/* A post nobody has touched yet has no counts to show, but its verbs still
- * come up on hover in the same place as everywhere else: the line under the
- * post. (They used to float up into the name row to save that line; two
- * places for one thing was worse than one empty line.) */
+/* A post nobody has touched yet has no counts line at all, so no empty row
+ * under it. Its verbs still come on hover: they float into the empty right
+ * end of the name row, taking no height (the row X measured never changes).
+ * With your own mark or "translate" on it, the line stays as usual. */
+html:not(#rx) main article:not([data-rx-focal]) {
+  position: relative;
+}
+html:not(#rx) main article:not([data-rx-focal]) [role='group'][data-rx-ledger='']:not([data-rx-state]):not(:has(> [data-rx-tr])) {
+  position: absolute !important;
+  top: -6px; /* the words sit 7px down in their boxes (see the ledger's baseline note); this puts them on the name's line */
+  right: 44px;
+  left: auto !important;
+  width: max-content !important;
+  margin: 0 !important;
+  z-index: 1;
+}
+/* On the name row it covers a long name's end, on the post's own ground. */
+html:not(#rx) main article:not([data-rx-focal]):is(:hover, :focus-within) [role='group'][data-rx-ledger='']:not([data-rx-state]):not(:has(> [data-rx-tr])) {
+  padding-inline-start: 16px !important;
+  background: linear-gradient(var(--rx-hover-faint), var(--rx-hover-faint)), var(--rx-bg);
+}
+html:not(#rx) main article:not([data-rx-focal]) [data-rx-gwrap] {
+  position: static !important;
+}
+html:not(#rx) main article:not([data-rx-focal]) [role='group'][data-rx-ledger='']::after {
+  display: none !important;
+}
 /* Unavailable posts: one gray line on the text edge, no box, no blue. */
 html:not(#rx) [data-rx-tomb] {
   background: transparent !important;
@@ -3520,6 +3543,13 @@ html:not(#rx) [data-testid='UserCell'] [data-testid^='UserAvatar-Container'] {
   width: 32px !important;
   height: 32px !important;
 }
+/* A suggested account can open with a line of its own over the face (which
+ * of the people you follow follow it). The face column above squeezed its words to nothing and
+ * left X's person icon on its own, so the line goes. It's the only row
+ * without a face. */
+html:not(#rx) div:is([data-testid='UserCell'] > div):not(:last-child):not(:has([data-testid^='UserAvatar-Container'])) {
+  display: none !important;
+}
 html:not(#rx) [data-testid='trend'] {
   padding-block: 7px !important;
   position: relative;
@@ -4165,7 +4195,9 @@ html:not(#rx):not(#q) article [data-rx-quote] > div > [data-rx-qbox] {
  * padding-bottom spacer whose level varies (one photo, a carousel of several,
  * a photo that loaded late); sizing only the first three levels left the
  * picture a strip along the top of an empty square. In a carousel the first
- * photo fills the tile and the rest are clipped. */
+ * photo fills the tile and the rest are clipped. No box keeps a fill: a
+ * video's length badge (77% black behind "0:42") grew to the whole tile and
+ * darkened the picture. The poster is a background image, so it stays. */
 html:not(#rx):not(#q) article [data-rx-quote] > div > [data-rx-qbox] :is(div, a, nav) {
   width: 72px !important;
   height: 72px !important;
@@ -4176,6 +4208,7 @@ html:not(#rx):not(#q) article [data-rx-quote] > div > [data-rx-qbox] :is(div, a,
   gap: 0 !important;
   flex: none !important;
   border-radius: 0 !important;
+  background-color: transparent !important;
 }
 html:not(#rx):not(#q) article [data-rx-quote] > div > [data-rx-qbox] :is(img, video) {
   object-fit: cover !important;
@@ -6416,8 +6449,10 @@ html[data-rx-route='settings']:not(#rx) main[role='main'] section[role='region']
   min-width: 0 !important;
   max-width: none !important;
 }
-/* Their "unmute" / "unblock" control: a 6px hairline box, not a pink ring. */
-html:not(#rx) button[data-testid='UserCell'] button {
+/* Their "unmute" / "unblock" control: a 6px hairline box, not a pink ring.
+ * Settings only, and never follow: X draws people rows as buttons
+ * everywhere now, and this squeezed explore's "follow" into a 30px box. */
+html[data-rx-route='settings']:not(#rx) button[data-testid='UserCell'] button:not([data-testid$='-follow']):not([data-testid$='-unfollow']) {
   width: 30px !important;
   min-width: 0 !important;
   height: 30px !important;
