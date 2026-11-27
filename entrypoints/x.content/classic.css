@@ -1480,97 +1480,51 @@ html:not(#rx) [role='group'] > [data-rx-tr] + [data-rx-right] {
 }
 
 
-/* ── Ledger ────────────────────────────────────────────────────────────────
- * What you read and what you do, apart. One gray line of counts, biggest
- * signal first; your own marks before it in the accent; the verbs fade in
- * on the right only while the pointer is on the post. Same row, same
- * height: nothing moves, so X's list never re-measures. */
+/* ── The action row ────────────────────────────────────────────────────────
+ * Every post ends on the same line, the opened post's row in small:
+ *   reply  repost  like 2  save  share
+ * from the text edge, each number beside its word, always there. Every post
+ * gets the same row at the same height, so replies line up and X's list
+ * never re-measures. (It used to be a line of counts on the left with the
+ * words fading in on the right under the pointer: two clusters on two
+ * baselines, and an empty line under posts with no counts.) */
 html:not(#rx) main article:not([data-rx-focal]) [role='group'][data-rx-ledger] {
   align-items: center !important;
+  justify-content: flex-start !important;
   min-height: 20px;
+  margin: 0 0 5px !important;
+  gap: 24px !important;
 }
-html:not(#rx) main article:not([data-rx-focal]) [role='group'][data-rx-ledger]::after {
-  content: attr(data-rx-ledger);
-  order: -2;
-  flex: 0 1 auto;
-  min-width: 0;
-  margin-inline-end: auto;
-  white-space: pre;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  font-family: var(--rx-sys);
-  font-size: var(--rx-meta);
-  line-height: 20px;
-  font-variant-numeric: tabular-nums;
-  color: var(--rx-ink-3);
-  transition: opacity var(--rx-slow) var(--rx-ease);
-}
-html:not(#rx) main article:not([data-rx-focal]) [role='group'][data-rx-state]::before {
-  content: attr(data-rx-state);
-  order: -3;
-  flex: none;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  margin-inline-end: -8px;
-  font-family: var(--rx-sys);
-  font-size: var(--rx-meta);
-  line-height: 20px;
-  color: var(--rx-ink);
-  background: radial-gradient(circle, var(--rx-accent) 2.5px, transparent 3px) 0 55% / 6px 6px no-repeat;
-  padding-inline-start: 12px;
-}
-/* The verbs: there, but silent until the post is under the pointer. */
 html:not(#rx) main article:not([data-rx-focal]) [role='group'][data-rx-ledger] > div {
-  opacity: 0;
-}
-/* They ease in under the pointer and are simply gone when it leaves. (An
- * ease on the way out also ran each time a post was drawn: every post's
- * verbs showed for a moment and faded, on every page and tab change.) */
-html:not(#rx) main article:not([data-rx-focal]):is(:hover, :focus-within) [role='group'][data-rx-ledger] > div {
-  opacity: 1;
-  transition: opacity var(--rx-slow) var(--rx-ease);
-}
-html:not(#rx) main article:not([data-rx-focal]) [role='group'][data-rx-ledger] > [data-rx-right] {
-  margin-inline-start: 0 !important;
-}
-/* "translate" belongs to the ledger: the last thing on its line. */
-html:not(#rx) main article:not([data-rx-focal]) [role='group'][data-rx-ledger] > [data-rx-tr] {
-  order: -1;
-  margin-inline: -10px auto !important;
-}
-html:not(#rx) main article:not([data-rx-focal]) [role='group'][data-rx-ledger]:has(> [data-rx-tr])::after {
-  margin-inline-end: 0;
-}
-html:not(#rx) main article:not([data-rx-focal]) [role='group'][data-rx-ledger]:not([data-rx-ledger='']) > [data-rx-tr]::before {
-  content: '·';
-  margin-inline-end: 6px;
-  color: var(--rx-ink-3);
-}
-/* Hidden verbs take no room, so the ledger never gets cut short. */
-html:not(#rx) main article:not([data-rx-focal]):not(:hover):not(:focus-within) [role='group'][data-rx-ledger] > div {
-  max-width: 0;
-  overflow: hidden;
+  flex: none !important;
   margin: 0 !important;
 }
-html:not(#rx) main article:not([data-rx-focal]) [role='group'][data-rx-ledger] {
-  column-gap: 18px !important;
+/* "translate", when a post offers it, is the last word on the row. */
+html:not(#rx) main article:not([data-rx-focal]) [role='group'][data-rx-ledger] > [data-rx-tr] {
+  order: 10;
 }
-/* Counts live in the ledger now; the verbs are bare words. */
-html:not(#rx) main article:not([data-rx-focal]) [role='group'][data-rx-ledger] :is(button, a) > div > div:last-child {
+/* Numbers in the words' gray. A word with no number has no room kept for
+ * one (X keeps 4px), so every gap is the same. */
+html:not(#rx) main article:not([data-rx-focal]) [role='group'][data-rx-ledger] [data-testid='app-text-transition-container'] span {
+  color: var(--rx-ink-3) !important;
+  font-variant-numeric: tabular-nums;
+}
+html:not(#rx) main article:not([data-rx-focal]) [role='group'][data-rx-ledger] [data-rx-n0] > div > div:last-child {
   display: none !important;
 }
-/* The verbs' own liked/kept dots would repeat the ledger's mark. */
+/* Your like and save dots, on the words' line as in the opened post. */
 html:not(#rx) main article:not([data-rx-focal]) [role='group'][data-rx-ledger] [data-testid='unlike'] > div:first-child::before,
 html[data-rx-keep]:not(#rx) main article:not([data-rx-focal]) [role='group'][data-rx-ledger] [data-testid='removeBookmark'] > div:first-child::after {
-  display: none !important;
+  align-self: baseline !important;
+  transform: translateY(calc(3px - 0.27em)) !important;
 }
-/* counts: hover → the ledger joins the verbs on hover; off → no ledger. */
-html[data-rx-counts='hover']:not(#rx) main article:not([data-rx-focal]):not(:hover) [role='group'][data-rx-ledger]::after {
+/* counts: hover → the numbers show while the pointer is on the post (they
+ * keep their room, so nothing moves); off → no numbers. */
+html[data-rx-counts='hover']:not(#rx) main article:not([data-rx-focal]):not(:hover):not(:focus-within) [role='group'][data-rx-ledger] :is(button, a) > div > div:last-child {
   opacity: 0;
 }
-html[data-rx-counts='off']:not(#rx) main article:not([data-rx-focal]) [role='group'][data-rx-ledger]::after {
-  content: '';
+html[data-rx-counts='off']:not(#rx) main article:not([data-rx-focal]) [role='group'][data-rx-ledger] :is(button, a) > div > div:last-child {
+  display: none !important;
 }
 
 /* "↑ posted" floated under the first post: X gives the stacking order to the
@@ -1653,7 +1607,7 @@ html:not(#rx) main article:not([data-rx-focal]) [role='group'][data-rx-ledger] >
   height: 20px;
 }
 html:not(#rx) main article:not([data-rx-focal]) [role='group'][data-rx-ledger] :is(button, a) > div {
-  align-items: center !important;
+  align-items: baseline !important; /* a word and its number on one baseline */
   line-height: 20px !important;
   height: 20px;
 }
@@ -1917,33 +1871,6 @@ html:not(#rx) article [data-rx-meta] a * {
   color: var(--rx-ink-2) !important;
 }
 
-/* A post nobody has touched yet has no counts line at all, so no empty row
- * under it. Its verbs still come on hover: they float into the empty right
- * end of the name row, taking no height (the row X measured never changes).
- * With your own mark or "translate" on it, the line stays as usual. */
-html:not(#rx) main article:not([data-rx-focal]) {
-  position: relative;
-}
-html:not(#rx) main article:not([data-rx-focal]) [role='group'][data-rx-ledger='']:not([data-rx-state]):not(:has(> [data-rx-tr])) {
-  position: absolute !important;
-  top: -6px; /* the words sit 7px down in their boxes (see the ledger's baseline note); this puts them on the name's line */
-  right: 44px;
-  left: auto !important;
-  width: max-content !important;
-  margin: 0 !important;
-  z-index: 1;
-}
-/* On the name row it covers a long name's end, on the post's own ground. */
-html:not(#rx) main article:not([data-rx-focal]):is(:hover, :focus-within) [role='group'][data-rx-ledger='']:not([data-rx-state]):not(:has(> [data-rx-tr])) {
-  padding-inline-start: 16px !important;
-  background: linear-gradient(var(--rx-hover-faint), var(--rx-hover-faint)), var(--rx-bg);
-}
-html:not(#rx) main article:not([data-rx-focal]) [data-rx-gwrap] {
-  position: static !important;
-}
-html:not(#rx) main article:not([data-rx-focal]) [role='group'][data-rx-ledger='']::after {
-  display: none !important;
-}
 /* Unavailable posts: one gray line on the text edge, no box, no blue. */
 html:not(#rx) [data-rx-tomb] {
   background: transparent !important;
@@ -2201,12 +2128,6 @@ html:not(#rx) article [data-rx-quote] [data-testid='tweetText'] {
   font-size: calc(var(--rx-read-size) - 1px) !important;
   line-height: calc(var(--rx-read-lh) - 2px) !important;
   color: var(--rx-ink-2) !important;
-}
-
-/* Counts in equal-width figures, so they don't shift as they change. */
-html:not(#rx) main article [role='group'][data-rx-ledger]::after,
-html:not(#rx) main article [role='group'][data-rx-ledger]::before {
-  font-variant-numeric: tabular-nums;
 }
 
 /* ── Notifications, aligned ──

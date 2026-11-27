@@ -2286,9 +2286,11 @@ export default defineContentScript({
           g.querySelector('[data-testid="unretweet"]') ? 'reposted' : '',
         ].filter(Boolean).join(' · ');
         if (g.dataset.rxLedger !== line) g.dataset.rxLedger = line;
-        // X wraps the row in single-child boxes; they must not anchor it when it floats onto the name row.
-        for (let w = g.parentElement, i = 0; w && i < 3 && w.children.length === 1 && w.tagName === 'DIV'; w = w.parentElement, i++)
-          if (!w.hasAttribute('data-rx-gwrap')) w.setAttribute('data-rx-gwrap', '');
+        // A word with no number gets no room for one (X keeps 4px), so the row's gaps stay even.
+        for (const b of g.querySelectorAll<HTMLElement>('button, a')) {
+          const none = !b.querySelector('[data-testid="app-text-transition-container"]')?.textContent?.trim();
+          if (none !== b.hasAttribute('data-rx-n0')) b.toggleAttribute('data-rx-n0', none);
+        }
         if (state) {
           if (g.dataset.rxState !== state) g.dataset.rxState = state;
         } else if (g.hasAttribute('data-rx-state')) g.removeAttribute('data-rx-state');
