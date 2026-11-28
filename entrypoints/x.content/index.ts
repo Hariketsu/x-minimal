@@ -505,13 +505,30 @@ export default defineContentScript({
     // re-reading a whole timeline behind the viewer made opening a photo
     // slow, and closing it slow again.
     let underHref = '';
+    // The composer's marks (data-rx-compose, and data-rx-csheet for the writing
+    // sheet and its drafts) come on with the /compose/ address and go with the
+    // composer itself. X restores the old address the moment the sheet starts
+    // to close, a few frames before it goes: dropped then, X's own size and
+    // place showed for those frames, a jump. "Until no dialog is open" is not
+    // it either: Quote from the photo viewer swaps the sheet into the viewer's
+    // own dialog and back, and that dialog stays open. So the composer's
+    // toolbar is remembered while the address is /compose/, and the marks
+    // stay while it is drawn.
+    let composeBody: Element | null = null;
+    function composeMarks() {
+      const onPath = location.pathname.startsWith('/compose/');
+      if (onPath) composeBody = document.querySelector('#layers [aria-modal="true"] [data-testid="toolBar"]') ?? composeBody;
+      const drawn = onPath || !!composeBody?.isConnected;
+      if (!drawn) composeBody = null;
+      if (drawn !== html.hasAttribute('data-rx-compose')) toggleAttr('data-rx-compose', drawn);
+      // X's other compose pages (media editor, schedule) size themselves; a
+      // closing sheet keeps the shape it had.
+      const sheet = /^\/compose\/(post|tweet)(\/unsent\b|\/?$)/.test(location.pathname) || (!onPath && drawn && html.hasAttribute('data-rx-csheet'));
+      if (sheet !== html.hasAttribute('data-rx-csheet')) toggleAttr('data-rx-csheet', sheet);
+    }
     function checkRoute() {
       if (location.href === href) return false;
       const next = routeOf(location.pathname);
-      // On as soon as the address says so; off only once the dialog is gone.
-      // The address changes the moment you close it, while X is still fading
-      // the dialog out: dropping the flag then let the dialog's stock size
-      // and place show for its last frames.
       // Live broadcasts and spaces are a different application (a player and a
       // live chat side by side) that this sheet's one-column layout breaks:
       // those pages are left exactly as X draws them.
@@ -524,10 +541,7 @@ export default defineContentScript({
       }
       // Search results are posts (each with its own line); explore's tabs are modules.
       if (location.pathname.startsWith('/search') !== html.hasAttribute('data-rx-results')) toggleAttr('data-rx-results', location.pathname.startsWith('/search'));
-      // The writing sheet and its drafts keep one shape (see the stylesheet);
-      // X's other compose pages (media editor, schedule) size themselves.
-      const sheetPath = /^\/compose\/(post|tweet)\/?$/.test(location.pathname) || /^\/compose\/(post|tweet)\/unsent\b/.test(location.pathname);
-      if (sheetPath !== html.hasAttribute('data-rx-csheet')) toggleAttr('data-rx-csheet', sheetPath);
+      composeMarks();
       // Analytics is drawn with X's newer design system inside the old shell;
       // its rules are scoped to this mark (see "Analytics" in classic.css).
       const anPath = location.pathname.startsWith('/i/account_analytics');
@@ -539,8 +553,6 @@ export default defineContentScript({
       if (widePath !== html.hasAttribute('data-rx-wide')) toggleAttr('data-rx-wide', widePath);
       const commPath = /^\/i\/communities\/\d/.test(location.pathname);
       if (commPath !== html.hasAttribute('data-rx-comm')) toggleAttr('data-rx-comm', commPath);
-      if (location.pathname.startsWith('/compose/')) toggleAttr('data-rx-compose', true);
-      else if (html.hasAttribute('data-rx-compose') && !document.querySelector('#layers [aria-modal="true"]')) toggleAttr('data-rx-compose', false);
       if (next === 'media' || next === 'modal') {
         if (!underHref) underHref = href;
         href = location.href;
@@ -854,10 +866,9 @@ export default defineContentScript({
       else if (location.pathname.startsWith('/i/calls')) window.setTimeout(chatSheet, 0);
       // The composer's rules load only while a composer is on the page and not hidden.
       const comp = !!document.querySelector('[data-testid="toolBar"]:not([data-rx-hide] *)');
-      // On at once; off only after it has been gone a while. Dropped the
-      // moment the dialog began to close, its rules left mid-animation and
-      // X's own box showed for the last frames, a jump to the side.
-      if (html.hasAttribute('data-rx-compose') && !location.pathname.startsWith('/compose/') && !document.querySelector('#layers [aria-modal="true"]')) toggleAttr('data-rx-compose', false);
+      // The composer's marks go with the composer (see composeMarks).
+      if (html.hasAttribute('data-rx-compose')) composeMarks();
+      // Its rules: on at once; off only after it has been gone a while.
       if (comp) composerGone = 0;
       else if (composerOn && !composerGone) composerGone = performance.now();
       if (comp !== composerOn && (comp || performance.now() - composerGone > 2000)) {
