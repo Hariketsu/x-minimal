@@ -70,7 +70,13 @@ export default defineContentScript({
     type Run = { group: string; el: HTMLStyleElement; parts: Part[]; text: string };
     let runs: Run[] = [];
     let composerOn = false;
-    let bare = false;
+    // Signed out, x–minimal stands aside on every page: the landing and sign-in
+    // pages have no column to restyle (the rail was drawn over them), and the
+    // rail's notifications, chat, bookmarks and write lead nowhere without an
+    // account. X sets the twid cookie only for a signed-in account, whichever
+    // of its two apps it serves.
+    const signedOut = () => !/(?:^|;\s*)twid=/.test(document.cookie);
+    let bare = signedOut();
     const chatRuns = new Map<string, 'first' | 'cont'>();
     let watchAttrs: (() => void) | undefined;
     let composerGone = 0;
@@ -533,7 +539,8 @@ export default defineContentScript({
       // live chat side by side) that this sheet's one-column layout breaks:
       // those pages are left exactly as X draws them.
       // (Not /i/spaces/start: that is only a dialog over the page you were on.)
-      const nowBare = /^\/i\/(broadcasts|spaces)\/(?!start\b)/.test(location.pathname);
+      // Signed out, every page is left as X draws it (see signedOut).
+      const nowBare = signedOut() || /^\/i\/(broadcasts|spaces)\/(?!start\b)/.test(location.pathname);
       if (nowBare !== bare) {
         bare = nowBare;
         toggleAttr('data-rx', s.enabled && !bare);
