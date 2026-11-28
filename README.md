@@ -8,6 +8,8 @@ It runs only on X's own sites (x.com, pro.x.com and twitter.com), and it asks fo
 
 Made by Cody Collier ([@codycollier](https://x.com/codycollier) on X) at [a90.com](https://a90.com). Not affiliated with X Corp.
 
+X–Minimal is a personal project, built around how I use X. If it doesn't fit the way you use X, fork it and make it yours.
+
 ![X–Minimal: X, minus the noise](docs/readme/1-hero.png)
 
 | | |
@@ -17,7 +19,7 @@ Made by Cody Collier ([@codycollier](https://x.com/codycollier) on X) at [a90.co
 
 ## Install
 
-X–Minimal is on its way to the Chrome Web Store. Until the listing is live, build it from source with [Bun](https://bun.sh) (1.4 or newer):
+X–Minimal isn't on the Chrome Web Store. Build it from source with [Bun](https://bun.sh) (1.4 or newer):
 
 ```sh
 bun install
@@ -167,7 +169,7 @@ The tests sign in with `.auth/cookies.json` (`{"auth_token":"…","ct0":"…"}`)
 
 `X_MINIMAL_DEV=1` adds maintainer entries to the palette that post a page outline or a style report to a receiver on your own machine (`scripts/receiver.ts`). Release builds leave out both the entries and the host permission they need.
 
-`bun run zip` builds the package for the Chrome Web Store.
+`bun run zip` packs the build into a zip.
 
 ## Contributing
 
