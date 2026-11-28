@@ -161,8 +161,11 @@ html[data-rx-badges='hide'] :is([data-testid='icon-verified'], svg[aria-label='V
 }
 /* X's scroll arrows for a tab bar are drawn for a few frames each time the
  * bar is rebuilt (two dark discs fading out at its ends): not shown. The
- * bar still scrolls sideways by trackpad or shift-wheel if it ever overflows. */
-html:not(#rx) [data-testid='primaryColumn'] nav :is([data-testid='ScrollSnap-prevButtonWrapper'], [data-testid='ScrollSnap-nextButtonWrapper']) {
+ * bar still scrolls sideways by trackpad or shift-wheel if it ever overflows.
+ * Only tab bars: a post's photo strip is built the same way (a nav of
+ * scroll-snap tabs), and its arrows are the only way through it with a mouse. */
+html:not(#rx) [data-testid='primaryColumn'] nav [data-testid='ScrollSnap-prevButtonWrapper']:not(article *),
+html:not(#rx) [data-testid='primaryColumn'] nav [data-testid='ScrollSnap-nextButtonWrapper']:not(article *) {
   display: none !important;
 }
 /* No hover slab: hovering a tab only brightens its word. */
