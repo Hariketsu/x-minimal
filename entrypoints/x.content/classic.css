@@ -452,6 +452,12 @@ article[data-rx-focal] a[href*='/status/']:has(time) ~ * {
   border: 1px solid var(--rx-line-2) !important;
   box-shadow: var(--rx-shadow) !important;
 }
+/* X's panel inside is rounded more than the border around it, which left a
+ * dark sliver in each corner; squared, the dialog's own clip rounds it. Keyed
+ * on a mark (set in markAccent) so the rule is not tried on every div. */
+html:not(#rx) [data-rx-dpanel] {
+  border-radius: 0 !important;
+}
 [data-testid='unsentButton'],
 [data-testid='unsentButton'] [dir], [data-testid='unsentButton'] > div {
   font-family: var(--rx-sys) !important;

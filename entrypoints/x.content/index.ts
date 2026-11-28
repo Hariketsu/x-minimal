@@ -3055,6 +3055,9 @@ export default defineContentScript({
         if (root.id !== 'layers') continue;
         for (const el of root.querySelectorAll('[data-rx-okbtn]')) if (!el.matches(PILL)) el.removeAttribute('data-rx-okbtn');
         for (const el of root.querySelectorAll(`[aria-modal="true"] ${PILL}:not([data-rx-okbtn])`)) el.setAttribute('data-rx-okbtn', '');
+        // The panel inside a bordered dialog: X rounds it more than our border,
+        // which left dark slivers in the corners (see "The composer" in classic.css).
+        for (const el of root.querySelectorAll('[aria-labelledby="modal-header"] > div:not([data-rx-dpanel])')) el.setAttribute('data-rx-dpanel', '');
       }
     }
     // The photo/video viewer's side column: X opens it scrolled a little way
