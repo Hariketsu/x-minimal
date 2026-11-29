@@ -1287,14 +1287,6 @@ article[data-rx-focal] [role='group'] {
   padding-inline-end: 6px !important;
 }
 
-/* liked / kept dots: on the text baseline, lifted to the middle of the
- * lowercase letters, not centered on the whole line box. */
-:is(article, [aria-modal='true']) [role='group']:not([aria-roledescription]) [data-testid='unlike'] > div:first-child::before,
-html[data-rx-keep] :is(article, [aria-modal='true']) [role='group']:not([aria-roledescription]) [data-testid='removeBookmark'] > div:first-child::after {
-  align-self: baseline !important;
-  transform: translateY(-0.3em);
-}
-
 
 /* ── Opened post: "11:50 AM · November 9, 2026 · 1,234 views" ── */
 article[data-rx-focal] a[href$='/analytics']:not([role='group'] a) span {
@@ -1525,7 +1517,7 @@ html:not(#rx) main article:not([data-rx-focal]) [role='group'][data-rx-ledger] [
 html:not(#rx) main article:not([data-rx-focal]) [role='group'][data-rx-ledger] [data-testid='unlike'] > div:first-child::before,
 html[data-rx-keep]:not(#rx) main article:not([data-rx-focal]) [role='group'][data-rx-ledger] [data-testid='removeBookmark'] > div:first-child::after {
   align-self: baseline !important;
-  transform: translateY(calc(3px - 0.27em)) !important;
+  transform: translateY(calc(2.5px - 0.31em)) !important;
 }
 /* counts: hover → the numbers show while the pointer is on the post (they
  * keep their room, so nothing moves); off → no numbers. */
@@ -2046,12 +2038,15 @@ html:not(#rx) [data-rx-follows] * {
   text-transform: var(--rx-case, lowercase);
 }
 
-/* liked / kept dots: centered on the line (a fixed lift above the baseline
- * floated high with some fonts). */
+/* liked / kept dots: bottom on the text's baseline, then lifted so the dot's
+ * middle is 0.31em up, halfway between the middle of the lowercase letters
+ * and the middle of the capitals and digits. Every x–minimal dot sits there
+ * (the rail and tune too). Centered on the line box, it sat below the
+ * lowercase middle and looked dropped beside "liked 23". */
 :is(article, [aria-modal='true']) [role='group']:not([aria-roledescription]) [data-testid='unlike'] > div:first-child::before,
 html[data-rx-keep] :is(article, [aria-modal='true']) [role='group']:not([aria-roledescription]) [data-testid='removeBookmark'] > div:first-child::after {
-  align-self: center !important;
-  transform: translateY(0.5px) !important;
+  align-self: baseline !important;
+  transform: translateY(calc(2.5px - 0.31em)) !important;
 }
 
 
@@ -3044,17 +3039,17 @@ html:not(#rx) [data-testid='primaryColumn'] [role='tablist'] > a[data-rx-hltab][
 }
 
 /* liked / kept dots in the opened post's row (13px text): on the baseline,
- * lifted to the middle of the lowercase letters, so they track the text
- * rather than the taller row box (centering on that left them sitting high).
- * The dot is 6px: its center is 3px above its bottom; x-height's middle is
- * about 0.27em above the baseline. */
+ * lifted so they track the text rather than the taller row box (centering
+ * on that left them sitting high). The dot is 5px: its center is 2.5px above
+ * its bottom, and 0.31em up is where every x–minimal dot sits (see the
+ * liked dot further up). */
 html:not(#rx) article[data-rx-focal] [role='group'] :is(button, a) > div {
   align-items: baseline !important;
 }
 html:not(#rx) article[data-rx-focal] [role='group'] [data-testid='unlike'] > div:first-child::before,
 html[data-rx-keep]:not(#rx) article[data-rx-focal] [role='group'] [data-testid='removeBookmark'] > div:first-child::after {
   align-self: baseline !important;
-  transform: translateY(calc(3px - 0.27em)) !important;
+  transform: translateY(calc(2.5px - 0.31em)) !important;
 }
 
 /* A thread's first post carries X's own full-width top line, under the

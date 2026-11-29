@@ -587,7 +587,11 @@ kbd { font: inherit; color: var(--rx-ink-3); }
 @media (max-width: 999px) { .rail { display: none; } }
 .rail a { display: flex; justify-content: space-between; align-items: baseline; transition: color var(--rx-fast) var(--rx-ease); }
 .rail a:hover, .rail a.on { color: var(--rx-ink); }
-.rail a.on::before { content: ''; position: absolute; left: -14px; margin-top: 12px; width: 4px; height: 4px; border-radius: 50%; background: var(--rx-ink); }
+/* The dot: bottom on the baseline, lifted so its middle is 0.31em up (where every x–minimal dot sits;
+ * see the liked dot in classic.css). It takes no room: the margins put it 14px left of the word. */
+.rail a.on { justify-content: flex-start; }
+.rail a.on .n { margin-inline-start: auto; }
+.rail a.on::before { content: ''; flex: none; align-self: baseline; margin-inline: -14px 10px; transform: translateY(calc(2px - 0.31em)); width: 4px; height: 4px; border-radius: 50%; background: var(--rx-ink); }
 .rail .n { color: var(--rx-ink); font-variant-numeric: tabular-nums; }
 .rail .mark { justify-content: flex-start; gap: 10px; align-items: center; margin-bottom: 30px; color: var(--rx-ink); height: 29px; }
 .rail .mark .x { width: 19px; height: 19px; fill: currentColor; flex: none; }
@@ -679,8 +683,8 @@ input::placeholder { color: var(--rx-ink-3); }
 .keys u { color: var(--rx-ink-2); }
 .keys u:hover, .rs:hover { color: var(--rx-ink); }
 .pal.tune .foot { margin-top: 6px; }
-.nm { display: flex; align-items: center; gap: 7px; }
-.dot { flex: none; width: 4px; height: 4px; border-radius: 50%; background: var(--rx-ink); }
+.nm { display: flex; align-items: baseline; gap: 7px; }
+.dot { flex: none; width: 4px; height: 4px; border-radius: 50%; background: var(--rx-ink); transform: translateY(calc(2px - 0.31em)); }
 .rs { flex: none; margin-inline-start: auto; margin-inline-end: -6px; font: 400 12px/1 var(--rx-sys); color: var(--rx-ink-3); visibility: hidden; }
 .it.sel .rs { visibility: visible; }
 mark { background: none; color: inherit; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--rx-ink-3); }
